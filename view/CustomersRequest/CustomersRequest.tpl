@@ -25,7 +25,6 @@
                                     <th>محصول مشتری</th>
                                     <th>کاربر ثبت کننده</th>
                                     <th>تاریخ ثبت شکایت</th>
-                                    <th>شماره قرارداد</th>
                                     <th>عملیات</th>
                                 </tr>
                                 </thead>
@@ -36,24 +35,35 @@
                                         <td class="border shadow">{$customerRequestData->customer_fullname}</td>
                                         <td class="border shadow">{$customerRequestData->customer_number}</td>
                                         <td class="border shadow">{$customerRequestData->customer_product}</td>
-                                        <td class="border shadow">{$helper->getUserFullName($customerRequestData->user_id)}</td>
-                                        <td class="border shadow">{jdate('Y/m/d',$customerRequestData->complaint_date)}</td>
-                                        <td class="border shadow">{$customerRequestData->contract_number}</td>
+                                        <td class="border shadow">{$userHelper->getUserFullName($customerRequestData->user_id)}</td>
+                                        <td class="border shadow">{jdate('Y/m/d',strtotime($customerRequestData->created_at))}</td>
                                         <td class="border shadow">
-                                            <a href="editIndex/{$customerRequestData->id}"
-                                               class="btn btn-sm btn-primary rounded-circle btn-icon d-inline-flex align-customerRequestDatas-center justify-content-center"
-                                               style="width: 32px; height: 32px; padding: 0; border-radius: 50% !important;">
-                                                <i class="bx bx-show"></i>
-                                            </a>
-                                            <form action="/HandlingComplaint/addIndexWithId" method="POST" style="display: inline;">
-                                                <input type="hidden" name="id" value="{$customerRequestData->id}">
+                                            <div class="dropup">
+                                                <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                                                      data-toggle="dropdown" aria-haspopup="true"
+                                                      aria-expanded="false" role="menu">
+                                                </span>
 
-                                                <button type="submit"
-                                                        class="btn btn-sm btn-success rounded-circle btn-icon Handling" {(($customerRequestData->status == 1)?'':'disabled')}
-                                                        style="width: 32px; height: 32px; padding: 0; border-radius: 50% !important;">
-                                                    <i class="bx bx-wrench"></i>
-                                                </button>
-                                            </form>
+                                                <div class="dropdown-menu" x-placement="bottom-start">
+                                                    <a class="dropdown-item text-primary"
+                                                       href="editIndex/{$customerRequestData->id}">
+                                                        <i class="bx bx-show mr-1 text-primary"></i>
+                                                        مشاهده
+                                                    </a>
+
+                                                    <form action="/HandlingComplaint/addIndexWithId" method="POST">
+                                                        <input type="hidden" name="id"
+                                                               value="{$customerRequestData->id}">
+
+                                                        <button type="submit"
+                                                                class="dropdown-item text-success Handling"
+                                                                {(($customerRequestData->status == 1)?'':'disabled')}>
+                                                            <i class="bx bx-wrench mr-1 text-success"></i>
+                                                            رسیدگی
+                                                        </button>
+                                                    </form>
+                                                </div>
+                                            </div>
                                         </td>
                                     </tr>
                                 {/foreach}

@@ -25,7 +25,6 @@ class ContactProjectsFollowUpModel extends Model
         'next_followUp_date',
         'followUp_description',
         'user_id',
-        'deleted_at',
     ];
 
     public function followUpActionTitleData(): HasOne

@@ -168,7 +168,7 @@ $router->mount('/IssuingPlace', function () use ($router) {
     ]);
 });
 $router->mount('/CustomerContactInformation', function () use ($router) {
-    dynamicRoute($router, CustomerContactInformation::class,[
+    dynamicRoute($router, CustomerContactInformation::class, [
         [
             'method' => 'GET',
             'path' => '/contactDetail(/\d+)?',
@@ -184,6 +184,8 @@ $router->mount('/CustomerContactInformation', function () use ($router) {
 
 $router->mount('/UserContactTypes', function () use ($router) {
     dynamicRoute($router, App\Controllers\UserContactTypes\UserContactTypes::class);
+});
+
 $router->mount('/ContactsGroup', function () use ($router) {
     dynamicRoute($router, App\Controllers\ContactsGroup\ContactsGroup::class, [
         [
@@ -296,15 +298,44 @@ $router->mount('/PurchaseReluctanceFollowup', function () use ($router) {
         ]
     ]);
 });
-
 $router->mount('/CustomersRequest', function () use ($router) {
     dynamicRoute($router, App\Controllers\CustomersRequest\CustomersRequest::class);
 });
-
 $router->mount('/Fishbone', function () use ($router) {
     dynamicRoute($router, App\Controllers\Fishbone\Fishbone::class);
 });
-
 $router->mount('/ContactChannel', function () use ($router) {
     dynamicRoute($router, App\Controllers\ContactChannel\ContactChannel::class);
+});
+$router->mount('/Parkings', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Parkings\Parkings::class);
+});
+$router->mount('/ParkingInventory', function () use ($router) {
+    dynamicRoute($router, App\Controllers\ParkingInventory\ParkingInventory::class , [
+        [
+            'method' => 'POST',
+            'path' => "/parkingInventoryInquiry",
+            'action' => 'parkingInventoryInquiry'
+        ]
+    ]);
+});
+$router->mount('/Conditions', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Conditions\Conditions::class);
+});
+$router->mount('/Salesplans', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Salesplans\Salesplans::class ,[
+        [
+            'method' => 'POST',
+            'path' => "changeStatus",
+            'action' => 'changeStatus'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/activeSalesplans",
+            'action' => 'activeSalesplans'
+        ]
+    ]);
+});
+$router->mount('/Exits', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Exits\Exits::class);
 });

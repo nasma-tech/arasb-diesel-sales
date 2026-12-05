@@ -88,6 +88,7 @@ class ContactProjects extends ControllerScheme
     public function add()
     {
         $data = $this->requestArray();
+
         $customerContact = new CustomerContactInformation();
         $this->checkRequired([
             'payment_type' => 'نوع پرداخت',
@@ -118,7 +119,8 @@ class ContactProjects extends ControllerScheme
                 }
             }
         }
-        if (!$addProject) {
+
+        if ($addProject) {
             $this->successCallBack("/CustomerContactInformation/contactDetail/{$data['contact_id']}", 'پروژه با موفقیت اضافه شد');
         } else {
             $this->failedCallBack("/CustomerContactInformation/contactDetail/{$data['contact_id']}", 'افزودن پروژه با خطا مواجه شد');

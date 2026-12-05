@@ -15,8 +15,8 @@
                         </div>
                     </div>
                     <div class="card-content">
-                        <div class="card-body text-center">
-                            <table class="table tableDataShow"
+                        <div class="card-body">
+                            <table class="table tableDataShow text-center"
                                    style="background-color: #fff;border-radius: 5px;">
                                 <thead class="thead-dark">
                                 <tr>

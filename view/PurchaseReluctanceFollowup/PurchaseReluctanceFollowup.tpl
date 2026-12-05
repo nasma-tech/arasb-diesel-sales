@@ -58,7 +58,7 @@
                                                     </span>
                                                 <div class="dropdown-menu" x-placement="bottom-start">
                                                     <a class="dropdown-item text-primary"
-                                                       href="/application/Controllers/">
+                                                       href="/CustomersRequest/addIndex">
                                                         <i class="bx bx-task mr-1 text-primary"></i> پیگیری
                                                     </a>
                                                     <a class="dropdown-item text-danger Referral" data-id="{$item->id}" href="#">

@@ -30,6 +30,7 @@
                                                 <option value="1">شکایت</option>
                                                 <option value="2">پیشنهادات و انتقادات</option>
                                                 <option value="3">تشکر یا تشویق</option>
+                                                <option value="4">عدم تمایل به خرید</option>
 
                                             </select>
                                         </div>
