@@ -119,7 +119,11 @@ class FileHelper
         }
 
         $uploadDirectory = $storageRoot . '/' . $relativePath;
-
+        error_log('UPLOAD PATH: ' . $uploadDirectory);
+        error_log('PARENT DIRECTORY: ' . dirname($uploadDirectory));
+        error_log('PARENT EXISTS: ' . (is_dir(dirname($uploadDirectory)) ? 'YES' : 'NO'));
+        error_log('PARENT WRITABLE: ' . (is_writable(dirname($uploadDirectory)) ? 'YES' : 'NO'));
+        error_log('DIRECTORY EXISTS: ' . (is_dir($uploadDirectory) ? 'YES' : 'NO'));
         if (
             !is_dir($uploadDirectory) &&
             !mkdir($uploadDirectory, 0755, true) &&
