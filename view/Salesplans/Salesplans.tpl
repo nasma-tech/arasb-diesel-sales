@@ -23,7 +23,7 @@
                                     <th>شماره طرح</th>
                                     <th>تاریخ ثبت طرح فروش</th>
                                     <th>وضعیت طرح</th>
-{*                                    <th>عملیات</th>*}
+                                    <th>عملیات</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -45,21 +45,21 @@
                                                 </span>
                                             {/if}
                                         </td>
-{*                                        <td class="border">*}
-{*                                            <div class="dropup">*}
-{*                                                <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"*}
-{*                                                      data-toggle="dropdown" aria-haspopup="true"*}
-{*                                                      aria-expanded="false" role="menu">*}
-{*                                                </span>*}
-{*                                                <div class="dropdown-menu" x-placement="bottom-start">*}
-{*                                                    <a class="dropdown-item text-warning"*}
-{*                                                       href="editIndex/{$salesPlan->id}">*}
-{*                                                        <i class="bx bx-wrench mr-1 text-warning"></i>*}
-{*                                                        ویرایش*}
-{*                                                    </a>*}
-{*                                                </div>*}
-{*                                            </div>*}
-{*                                        </td>*}
+                                        <td class="border">
+                                            <div class="dropup">
+                                                <span class="bx bx-dots-vertical-rounded font-medium-3 dropdown-toggle nav-hide-arrow cursor-pointer"
+                                                      data-toggle="dropdown" aria-haspopup="true"
+                                                      aria-expanded="false" role="menu">
+                                                </span>
+                                                <div class="dropdown-menu" x-placement="bottom-start">
+                                                    <a class="dropdown-item text-warning"
+                                                       href="editIndex/{$salesPlan->id}">
+                                                        <i class="bx bx-wrench mr-1 text-warning"></i>
+                                                        ویرایش
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </td>
                                     </tr>
                                 {/foreach}
                                 </tbody>

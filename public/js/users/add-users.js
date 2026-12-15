@@ -306,16 +306,15 @@ $(function () {
 
     //*** userContactType ***//
 
+    $('.userContactTypeValue').numberInput(11)
     $(".userContactTypeValue").on('input', function () {
-        const pattern = $(this).attr("data-validation-pattern");
-        const regex = new RegExp(pattern);
-
-        if (regex.test($(this).val())) {
-            $(this).addClass('is-valid').removeClass('is-invalid')
-        } else {
+        let value = $(this).val();
+        if (value.length !== 11) {
             $(this).addClass('is-invalid').removeClass('is-valid')
+        } else {
+            $(this).removeClass('is-invalid').addClass('is-valid')
         }
     })
-
+    const arr = [];
     //*** userContactType ***//
 })

@@ -257,7 +257,13 @@ $router->mount('/FollowUpActionsTitle', function () use ($router) {
     dynamicRoute($router, App\Controllers\FollowUpActionsTitle\FollowUpActionsTitle::class);
 });
 $router->mount('/ContactPhones', function () use ($router) {
-    dynamicRoute($router, App\Controllers\ContactPhones\ContactPhones::class);
+    dynamicRoute($router, App\Controllers\ContactPhones\ContactPhones::class,[
+        [
+            'method' => 'GET',
+            'path' => "/checkPhoneNumber",
+            'action' => 'checkPhoneNumber'
+        ]
+    ]);
 });
 $router->mount('/Companies', function () use ($router) {
     dynamicRoute($router, App\Controllers\Companies\Companies::class);

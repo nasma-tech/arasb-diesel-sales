@@ -33,8 +33,20 @@
                                                 <div class="divider">
                                                     <div class="divider-text">اطلاعات شهربانی</div>
                                                 </div>
-
-                                                <div class="form-group text-center mt-4">
+                                                <div class="form-group mt-4">
+                                                    <label for="has_plate">
+                                                       وضعیت پلاک
+                                                    </label>
+                                                    <select
+                                                           id="has_plate"
+                                                           name="has_plate"
+                                                           class="select2"
+                                                           required>
+                                                        <option value="0" selected>پلاک دارد</option>
+                                                        <option value="1">فاقد پلاک</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group text-center mt-4 plate">
                                                     <label class="font-weight-bold mb-3">
                                                         شماره پلاک خودرو
                                                     </label>
@@ -58,7 +70,7 @@
                                                                     id="plate_letter"
                                                                     required>
                                                                 <option value="" selected disabled>حرف</option>
-                                                                {foreach ['الف','ب','ج','د','س','ص','ط','ق','ل','م','ن','و','ه','ی'] as $letter}
+                                                                {foreach $plate_letters as $letter}
                                                                     <option value="{$letter}">
                                                                         {$letter}
                                                                     </option>
@@ -179,8 +191,22 @@
                                                             {/foreach}
                                                         </select>
                                                     </div>
-
-
+                                                    <div class="col-md-12 mt-2">
+                                                        <label for="owner_type">مالکیت خودرو</label>
+                                                        <select id="owner_type"
+                                                                name="owner_type"
+                                                                class="select2 form-control"
+                                                                required>
+                                                            <option value="" selected disabled>
+                                                                لطفا یک مورد را انتخاب کنید
+                                                            </option>
+                                                            {foreach $owner_type_option as $key => $option}
+                                                                <option value="{$key}">
+                                                                    {$option}
+                                                                </option>
+                                                            {/foreach}
+                                                        </select>
+                                                    </div>
                                                     <div class="col-md-6 mt-2">
                                                         <label for="car_group_id">گروه محصول</label>
                                                         <select id="car_group_id"
@@ -236,7 +262,6 @@
                                                             </option>
                                                         </select>
                                                     </div>
-
                                                 </div>
                                             </div>
                                         </div>

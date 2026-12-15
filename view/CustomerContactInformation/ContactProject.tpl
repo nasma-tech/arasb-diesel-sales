@@ -7,7 +7,7 @@
         </div>
         <div class="card-body">
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="industry_type_id">نوع صنعت</label>
                     <select class="form-control select2" required="required" id="industry_type_id" name="industry_type_id" {($getData)?'disabled':''}>
                         <option selected disabled>یک مورد را انتخاب کنید</option>
@@ -16,7 +16,7 @@
                         {/foreach}
                     </select>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="payment_type">نوع پرداخت</label>
                     <select class="form-control select2" required="required" id="payment_type" name="payment_type" {($getData)?'disabled':''}>
                         <option selected disabled>یک مورد را انتخاب کنید</option>
@@ -24,12 +24,20 @@
                         <option value="2" {(($getData.payment_type|default:'') == 2)?'selected':''}>اقساط</option>
                     </select>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label for="purchase_type">نوع خرید</label>
                     <select class="form-control select2" required="required" id="purchase_type" name="purchase_type" {($getData)?'disabled':''}>
                         <option selected disabled>یک مورد را انتخاب کنید</option>
                         <option value="1" {(($getData.purchase_type|default:'') == 1)?'selected':''}>نو</option>
                         <option value="2" {(($getData.purchase_type|default:'') == 2)?'selected':''}>کارکرده</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="purchase_source">منشأ خرید خودرو</label>
+                    <select class="form-control select2" required="required" id="purchase_source" name="purchase_source" {($getData)?'disabled':''}>
+                        <option selected disabled>یک مورد را انتخاب کنید</option>
+                        <option value="1" {(($getData.purchase_source|default:'') == 1)?'selected':''}>کارخانه</option>
+                        <option value="2" {(($getData.purchase_source|default:'') == 2)?'selected':''}>پارکینگ</option>
                     </select>
                 </div>
 

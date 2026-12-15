@@ -26,6 +26,7 @@ class ContactProjectsModel extends Model
         'project_code',
         'payment_type',
         'purchase_type',
+        'purchase_source',
         'industry_type_id',
         'expert_id',
         'user_id',

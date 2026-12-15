@@ -8,12 +8,12 @@
                 <div class="card shadow">
                     <div class="card-header">
                         <h4 class="card-title" style="float: right">افزودن {$singleName} جدید</h4>
-                        {$helper->refreshAndBackBtn()}
+                        {$buttonHelper->refreshAndBackBtn()}
                     </div>
                     <div class="card-content">
                         <div class="card-body">
                             <form id="mainForm" enctype="multipart/form-data">
-                                {$helper->csrfTokenInput()}
+                                {$csrf->csrfTokenInput()}
                                 <div class="row mt-3">
                                     <div class="col-md-3 mt-2">
                                         <label for="customer_number">شماره موبایل شکایت کننده</label>

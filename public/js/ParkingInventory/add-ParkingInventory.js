@@ -3,6 +3,7 @@ $(function () {
     const brand_id = $('#car_brand_id');
     const model_id = $('#car_model_id');
     const tip_id = $('#car_tip_id');
+    const has_plate = $('#has_plate');
 
 
     $('#car_mileage').numberInputAndDecimal()
@@ -12,6 +13,29 @@ $(function () {
     $('#plate_city').numberInput(2)
 
 
+
+    const plate = $('.plate');
+    const plateFields = plate.find(':input');
+
+    function togglePlateFields() {
+        const hasPlate = has_plate.val() == 0;
+
+        if (hasPlate) {
+            plate.stop(true, true).fadeIn();
+        } else {
+            plate.stop(true, true).fadeOut();
+
+            plateFields.each(function () {
+                $(this).val('').trigger('change');
+            });
+        }
+
+        plateFields.prop('required', hasPlate);
+    }
+
+    has_plate.on('change', togglePlateFields);
+
+    togglePlateFields();
 
     group_id.on('change', function () {
         brand_id.removeAttr('disabled');

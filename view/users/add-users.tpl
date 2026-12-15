@@ -36,6 +36,13 @@
                                                     </a>
                                                 </li>
                                                 <li class="nav-item">
+                                                    <a class="nav-link" id="settings-tab-fill" data-toggle="tab"
+                                                       href="#settings-fill" role="tab" aria-controls="settings-fill"
+                                                       aria-selected="false">
+                                                        اطلاعات حساب کاربری
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item">
                                                     <a class="nav-link" id="profile-tab-fill" data-toggle="tab"
                                                        href="#profile-fill" role="tab" aria-controls="profile-fill"
                                                        aria-selected="false">
@@ -49,16 +56,7 @@
                                                         اطلاعات حساب بانکی
                                                     </a>
                                                 </li>
-                                                <li class="nav-item">
-                                                    <a class="nav-link" id="settings-tab-fill" data-toggle="tab"
-                                                       href="#settings-fill" role="tab" aria-controls="settings-fill"
-                                                       aria-selected="false">
-                                                        اطلاعات حساب کاربری
-                                                    </a>
-                                                </li>
                                             </ul>
-
-                                            <!-- Tab panes -->
                                             <div class="tab-content pt-1">
                                                 <div class="tab-pane active" id="home-fill" role="tabpanel"
                                                      aria-labelledby="home-tab-fill">
@@ -184,8 +182,8 @@
                                                                         <option selected disabled>لطفا یک مورد را انتخاب
                                                                             کنید
                                                                         </option>
-                                                                        {foreach $maritalStatusTypes as $maritalStatusType}
-                                                                            <option value="{$maritalStatusType->id}">{$maritalStatusType->title}</option>
+                                                                        {foreach $militaryStatusTypes as $militaryStatusType}
+                                                                            <option value="{$militaryStatusType->id}">{$militaryStatusType->title}</option>
                                                                         {/foreach}
 
                                                                     </select>
@@ -247,7 +245,8 @@
                                                                             <td class="border">{counter}</td>
                                                                             <td class="border">{$userContactType->title}</td>
                                                                             <td class="border">
-                                                                                <input class="form-control userContactTypeValue" type="text"
+                                                                                <input class="form-control userContactTypeValue"
+                                                                                       type="text"
                                                                                        required
                                                                                        name="userContacts[{$userContactType->id}]"
                                                                                        id="userContacts_{$userContactType->id}"
@@ -257,17 +256,6 @@
                                                                         </tr>
                                                                     {/foreach}
                                                                     </tbody>
-                                                                    <tfoot>
-                                                                    <tr>
-                                                                        <td class="border" colspan="3">
-                                                                            <button type="button"
-                                                                                    class="btn btn-sm p-0">
-                                                                                افزودن ردیف جدید<i
-                                                                                        class="bx bx-down-arrow"></i>
-                                                                            </button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    </tfoot>
                                                                 </table>
                                                             </div>
                                                         </div>
@@ -311,27 +299,45 @@
                                                 <div class="tab-pane" id="profile-fill" role="tabpanel"
                                                      aria-labelledby="profile-tab-fill">
                                                     <p>
-                                                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                                                        استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله
-                                                        در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد
-                                                        نیاز و کاربردهای متنوع
+                                                        به زودی
                                                     </p>
                                                 </div>
                                                 <div class="tab-pane" id="messages-fill" role="tabpanel"
                                                      aria-labelledby="messages-tab-fill">
                                                     <p>
-                                                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                                                        استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه
+                                                        به زودی
                                                     </p>
                                                 </div>
                                                 <div class="tab-pane" id="settings-fill" role="tabpanel"
                                                      aria-labelledby="settings-tab-fill">
-                                                    <p>
-                                                        لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با
-                                                        استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله
-                                                        در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد
-                                                        نیاز و کاربردهای متنوع
-                                                    </p>
+                                                    <div class="tab-pane" id="about" aria-labelledby="about-tab"
+                                                         role="tabpanel">
+                                                        <div class="row">
+                                                            <div class="col-md-4 mt-1">
+                                                                <label for="permission_id">دسترسی</label>
+                                                                <select class="form-control select2" id="permission_id"
+                                                                        name="permission_id"
+                                                                        required="required">
+                                                                    <option selected disabled>یک مورد را انتخاب کنید
+                                                                    </option>
+                                                                    {foreach $userRole as $item}
+                                                                        <option value="{$item->id}">{$item->title}</option>
+                                                                    {/foreach}
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-md-4 mt-1">
+                                                                <label for="username">نام کاربری</label>
+                                                                <input class="form-control"
+                                                                       id="username" name="username" required="required">
+                                                            </div>
+                                                            <div class="col-md-4 mt-1">
+                                                                <label for="password">رمزعبور</label>
+                                                                <input class="form-control" id="password"
+                                                                       name="password"
+                                                                       required="required"
+                                                                >
+                                                            </div>
+                                                        </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -341,8 +347,6 @@
                         </div>
                         {*                    <div class="row">*}
                         {*                        <!-- Profile -->*}
-
-
                         {*                        <!-- Form -->*}
                         {*                        <div class="col-md-9">*}
                         {*                            <div class="row">*}
@@ -389,6 +393,11 @@
                         {*                            </div>*}
                         {*                        </div>*}
                         {*                    </div>*}
+                        <div class="col-md-12 mt-4">
+                            <button class="btn btn-primary float-right">
+                                ثبت {$singleName}
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>

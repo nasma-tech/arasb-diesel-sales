@@ -27,7 +27,20 @@
                                                 <div class="divider">
                                                     <div class="divider-text">اطلاعات شهربانی</div>
                                                 </div>
-                                                <div class="form-group text-center mt-4">
+                                                <div class="form-group mt-4">
+                                                    <label for="has_plate">
+                                                        وضعیت پلاک
+                                                    </label>
+                                                    <select
+                                                            id="has_plate"
+                                                            name="has_plate"
+                                                            class="select2"
+                                                            required>
+                                                        <option value="0" {(($getData->has_plate == 0)?'selected':'')}>پلاک دارد</option>
+                                                        <option value="1" {(($getData->has_plate == 1)?'selected':'')}>فاقد پلاک</option>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group text-center mt-4 plate" style="{(($getData->has_plate == 1)?'display:none':'')}">
                                                     <label class="font-weight-bold mb-3">
                                                         شماره پلاک خودرو
                                                     </label>
@@ -42,14 +55,14 @@
                                                                    id="plate_first_number"
                                                                    class="plate-input plate-number"
                                                                    placeholder="00"
-                                                                    value="{$getData->plateInfo->plate_first_number}">
+                                                                   value="{(($getData->has_plate == 0)?$getData->plateInfo->plate_first_number:'')}">
                                                             <select name="plate_letter"
                                                                     class="plate-letter"
                                                                     id="plate_letter"
                                                                     required>
-                                                                <option value="">حرف</option>
-                                                                {foreach ['الف','ب','ج','د','س','ص','ط','ق','ل','م','ن','و','ه','ی'] as $letter}
-                                                                    <option value="{$letter}" {if $getData->plateInfo->plate_letter == $letter}selected{/if}>
+                                                                <option value="" selected>حرف</option>
+                                                                {foreach $plate_letters as $letter}
+                                                                    <option value="{$letter}" {(($getData->has_plate == 0)?(($getData->plateInfo->plate_letter == $letter)?'selected':''):'')}>
                                                                         {$letter}
                                                                     </option>
                                                                 {/foreach}
@@ -59,14 +72,14 @@
                                                                    id="plate_second_number"
                                                                    class="plate-input plate-number"
                                                                    placeholder="000"
-                                                                   value="{$getData->plateInfo->plate_second_number}">
+                                                                   value="{(($getData->has_plate == 0)?$getData->plateInfo->plate_second_number:'')}">
                                                             <div class="plate-city">
                                                                 <input type="text"
                                                                        name="plate_city"
                                                                        id="plate_city"
                                                                        class="plate-input"
                                                                        placeholder="00"
-                                                                       value="{$getData->plateInfo->plate_city}">
+                                                                       value="{(($getData->has_plate == 0)?$getData->plateInfo->plate_city:'')}">
                                                                 <small>ایران</small>
                                                             </div>
                                                         </div>
@@ -168,6 +181,22 @@
                                                             {/foreach}
                                                         </select>
                                                     </div>
+                                                    <div class="col-md-12 mt-2">
+                                                        <label for="owner_type">مالکیت خودرو</label>
+                                                        <select id="owner_type"
+                                                                name="owner_type"
+                                                                class="select2 form-control"
+                                                                required>
+                                                            <option value="" selected disabled>
+                                                                لطفا یک مورد را انتخاب کنید
+                                                            </option>
+                                                            {foreach $owner_type_option as $key => $option}
+                                                                <option {(($getData->owner_type == $key)?'selected':'')} value="{$key}">
+                                                                    {$option}
+                                                                </option>
+                                                            {/foreach}
+                                                        </select>
+                                                    </div>
                                                     <div class="col-md-6 mt-2">
                                                         <label for="car_group_id">گروه محصول</label>
                                                         <select id="car_group_id"
@@ -232,7 +261,6 @@
                                                             {/foreach}
                                                         </select>
                                                     </div>
-
                                                 </div>
                                             </div>
                                         </div>

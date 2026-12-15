@@ -87,4 +87,17 @@ class ContactPhones extends ControllerScheme
         }
 
     }
+
+    public function checkPhoneNumber()
+    {
+        $number = $this->requestArray()['phoneNumber'];
+        $checkPhone = ContactPhonesModel::query()->where(['phone_number' => $number])->first();
+        if ($checkPhone) {
+            $data = [
+                'contact_id' => $checkPhone->contact_id,
+                'massage' => 'duplicate'
+            ];
+            echo json_encode($data,JSON_UNESCAPED_UNICODE);
+        }
+    }
 }

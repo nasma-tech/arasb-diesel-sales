@@ -2,8 +2,12 @@
 
 namespace App\Controllers\Salesplans;
 
+use App\Controllers\CarsModel\CarsModel;
 use App\Controllers\scheme\ControllerScheme;
+use App\Models\CarsBrandModel\CarsBrandModel;
 use App\Models\CarsGroupModel\CarsGroupModel;
+use App\Models\CarsModelModel\CarsModelModel;
+use App\Models\CarsTipModel\CarsTipModel;
 use App\Models\SalesplansModel\SalesplansModel;
 use App\Models\SalesPlansProductsModel\SalesPlansProductsModel;
 use App\Models\SupplierCompaniesModel\SupplierCompaniesModel;
@@ -93,15 +97,114 @@ class Salesplans extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel(SalesplansModel::query()
+            ->with('products')
+            ->find($id));
         view->ui([
-            //'js/Salesplans/edit-Salesplans'
+            'js/Salesplans/add-Salesplans',
+            'js/Salesplans/edit-Salesplans'
         ], [], [
-            //var
+            'carGroups' => CarsGroupModel::all(),
+            'carBrands' => CarsBrandModel::all(),
+            'carModels' => CarsModelModel::all(),
+            'carTips' => CarsTipModel::all(),
+            'supplierCompanies' => SupplierCompaniesModel::all()
         ])->display('Salesplans/edit-Salesplans.tpl');
     }
 
+    public function edit($id)
+    {
+        $this->validateCSRF();
 
+        $data = $this->requestArray();
+
+        $connection = SalesplansModel::query()->getConnection();
+
+        try {
+            $connection->beginTransaction();
+
+            $salesPlan = SalesplansModel::query()->find($id);
+
+            if (!$salesPlan) {
+                $connection->rollBack();
+                $this->failedCallBack('/Salesplans/main');
+                return;
+            }
+
+            $salesPlan->supplier_company_id = $data['supplier_company_id'];
+            $salesPlan->status = $data['status'];
+
+            if (!$salesPlan->save()) {
+                throw new \Exception();
+            }
+
+            $savedProductIds = [];
+
+            foreach (($data['products'] ?? []) as $product) {
+
+                $productModel = null;
+
+                if (!empty($product['id'])) {
+                    $productModel = SalesPlansProductsModel::query()
+                        ->where('sales_plan_id', $id)
+                        ->find($product['id']);
+                }
+
+                if (!$productModel) {
+                    $productModel = new SalesPlansProductsModel();
+                    $productModel->sales_plan_id = $id;
+                }
+
+                $productModel->car_group_id = $product['car_group_id'];
+                $productModel->car_brand_id = $product['car_brand_id'];
+                $productModel->car_model_id = $product['car_model_id'];
+                $productModel->car_tip_id = $product['car_tip_id'];
+
+                if (!$productModel->save()) {
+                    throw new \Exception();
+                }
+
+                $savedProductIds[] = $productModel->id;
+            }
+
+            $deletedProducts = SalesPlansProductsModel::query()
+                ->where('sales_plan_id', $id);
+
+            if (count($savedProductIds)) {
+                $deletedProducts->whereNotIn('id', $savedProductIds);
+            }
+
+            $deletedProducts->delete();
+
+            if (!empty($_FILES['sales_plan_file']['name'])) {
+                $upload = fileHelper->fileUpload(
+                    'Salesplans',
+                    'sales_plan_file',
+                    $salesPlan->id
+                );
+
+                if (!$upload) {
+                    throw new \Exception();
+                }
+
+                $salesPlan->sales_plan_file = $upload;
+
+                if (!$salesPlan->save()) {
+                    throw new \Exception();
+                }
+            }
+
+            $connection->commit();
+
+            $this->successCallBack('/Salesplans/main');
+
+        } catch (\Throwable $e) {
+
+            $connection->rollBack();
+
+            $this->failedCallBack('/Salesplans/main');
+        }
+    }
     public function changeStatus()
     {
         $id = $this->requestArray()['id'];
@@ -124,21 +227,22 @@ class Salesplans extends ControllerScheme
         $data = $this->requestArray();
 
         $salesplans = SalesplansModel::query()
-            ->where('car_group_id', $data['car_group_id'])
-            ->where('car_brand_id', $data['car_brand_id'])
-            ->where('car_model_id', $data['car_model_id'])
-            ->where('car_tip_id', $data['car_tip_id'])
             ->where('status', 0)
+            ->whereHas('products', function ($query) use ($data) {
+                $query->where('car_group_id', $data['car_group_id'])
+                    ->where('car_brand_id', $data['car_brand_id'])
+                    ->where('car_model_id', $data['car_model_id'])
+                    ->where('car_tip_id', $data['car_tip_id']);
+            })
             ->get();
-
         $html = '
-        <table class="table table-bordered table-striped text-center">
+        <table class="table table-bordered table-striped text-center shadow">
             <thead class="thead-dark">
                 <tr>
-                    <th>ردیف</th>
-                    <th>شماره سریال طرح</th>
-                    <th>شرکت تأمین‌کننده</th>
-                    <th>فایل طرح فروش</th>
+                    <th class="border">ردیف</th>
+                    <th class="border">شماره سریال طرح</th>
+                    <th class="border">شرکت تأمین‌کننده</th>
+                    <th class="border">فایل طرح فروش</th>
                 </tr>
             </thead>
             <tbody>

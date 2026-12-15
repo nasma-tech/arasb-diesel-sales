@@ -53,7 +53,7 @@ class users extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         view->ui(['js/users/add-users'], [], [
-//            'userRole' => RoleModel::all(),
+            'userRole' => RoleModel::all(),
             "militaryStatusTypes" => MilitaryStatusTypeModel::all(),
             "bloodTypes" => BloodTypeModel::all(),
             "maritalStatusTypes" => MaritalStatusTypeModel::all(),
@@ -68,11 +68,19 @@ class users extends ControllerScheme
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->setModel(UserModel::query()->find($id));
+        view->setModel(UserModel::query()
+            ->with(['userIdentities'])
+            ->find($id));
         view->ui([
             'js/users/edit-users'
         ], [], [
             'userRole' => RoleModel::all(),
+            "militaryStatusTypes" => MilitaryStatusTypeModel::all(),
+            "bloodTypes" => BloodTypeModel::all(),
+            "maritalStatusTypes" => MaritalStatusTypeModel::all(),
+            "userContactTypes" => UserContactTypeModel::query()->where([
+                'is_required' => 1
+            ])->get()
         ])->display('users/edit-users.tpl');
 
     }

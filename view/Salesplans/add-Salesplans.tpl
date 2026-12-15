@@ -36,7 +36,9 @@
                                                    name="sales_plan_title">
                                         </div>
                                         <div class="col-md-4 mt-2">
-                                            <label for="supplier_company_id">نوع درخواست</label>
+                                            <label for="supplier_company_id">شرکت
+                                                ارایه کننده
+                                                طرحت</label>
                                             <select type="text" class="select2" name="supplier_company_id"
                                                     required
                                                     id="supplier_company_id">

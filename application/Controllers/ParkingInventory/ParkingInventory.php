@@ -63,6 +63,8 @@ class ParkingInventory extends ControllerScheme
                 'carGroups' => CarsGroupModel::all(),
                 'parkings' => ParkingsModel::all(),
                 'conditions' => ConditionsModel::all(),
+                'owner_type_option' => [1=>'شرکت' ,2=>'مشتری',3=>'امانی (همکار)'],
+                'plate_letters' => ['الف','ب','ج','د','س','ص','ط','ق','ل','م','ن','و','ه','ی']
             ]
         )->display('ParkingInventory/add-ParkingInventory.tpl');
     }
@@ -72,15 +74,13 @@ class ParkingInventory extends ControllerScheme
         $this->validateCSRF();
         $fileHelper = new FileHelper();
         $data = $this->requestArray();
-        $licensePLateData = [
 
-        ];
         $add = ParkingInventoryModel::query()->create([
-            'license_plate' => json_encode($licensePLateData, JSON_UNESCAPED_UNICODE),
             'chassis_number' => $data['chassis_number'],
             'car_group_id' => $data['car_group_id'],
             'car_brand_id' => $data['car_brand_id'],
             'car_model_id' => $data['car_model_id'],
+            'owner_type' => $data['owner_type'],
             'car_tip_id' => $data['car_tip_id'],
             'parking_id' => $data['parking_id'],
             'production_year' => $data['production_year'],
@@ -89,6 +89,8 @@ class ParkingInventory extends ControllerScheme
             'description' => $data['description'],
             'user_id' => userObject()->userId,
             'exit_status' => 0,
+            'has_plate' => $data['has_plate'],
+
         ]);
         if (!$add) {
             $this->failedCallBack('/ParkingInventory/addIndex', 'مشکلی در ثبت پیش آمد');
@@ -97,16 +99,18 @@ class ParkingInventory extends ControllerScheme
         if ($upload != null) {
             $this->failedCallBack('/ParkingInventory/addIndex', 'مشکلی در آپلود فایل ها پیش آمد');
         }
-        $addPlate = PlateInfoModel::query()->create([
-            'parking_inventory_id' => $add->id,
-            'plate_first_number' => $data['plate_first_number'],
-            'plate_letter' => $data['plate_letter'],
-            'plate_second_number' => $data['plate_second_number'],
-            'plate_city' => $data['plate_city'],
-            'user_id' => userObject()->userId,
-        ]);
-        if (!$addPlate) {
-            $this->failedCallBack('/ParkingInventory/addIndex', 'در ثبت پلاک مشکلی در ثبت پیش آمد');
+        if ( $data['has_plate'] == 0){
+            $addPlate = PlateInfoModel::query()->create([
+                'parking_inventory_id' => $add->id,
+                'plate_first_number' => $data['plate_first_number'],
+                'plate_letter' => $data['plate_letter'],
+                'plate_second_number' => $data['plate_second_number'],
+                'plate_city' => $data['plate_city'],
+                'user_id' => userObject()->userId,
+            ]);
+            if (!$addPlate) {
+                $this->failedCallBack('/ParkingInventory/addIndex', 'در ثبت پلاک مشکلی در ثبت پیش آمد');
+            }
         }
         foreach ($upload as $key => $file) {
             $addFiles = ParkingInventoryFilesModel::query()->create([
@@ -137,6 +141,8 @@ class ParkingInventory extends ControllerScheme
             'carTips' => CarsTipModel::all(),
             'parkings' => ParkingsModel::all(),
             'conditions' => ConditionsModel::all(),
+            'owner_type_option' => [1=>'شرکت' ,2=>'مشتری',3=>'امانی (همکار)'],
+            'plate_letters' => ['الف','ب','ج','د','س','ص','ط','ق','ل','م','ن','و','ه','ی']
         ])->display('ParkingInventory/edit-ParkingInventory.tpl');
     }
 
@@ -167,6 +173,7 @@ class ParkingInventory extends ControllerScheme
                 'car_model_id' => $data['car_model_id'],
                 'car_tip_id' => $data['car_tip_id'],
                 'parking_id' => $data['parking_id'],
+                'owner_type' => $data['owner_type'],
                 'production_year' => $data['production_year'],
                 'car_mileage' => str_replace(',', '', $data['car_mileage']),
                 'condition_id' => $data['condition_id'],
@@ -278,18 +285,19 @@ class ParkingInventory extends ControllerScheme
             ->get();
 
         $html = '
-        <table class="table table-bordered table-striped text-center">
+        <table class="table table-bordered table-striped text-center shadow">
             <thead class="thead-dark">
                 <tr>
-                    <th>ردیف</th>
-                    <th>کارکرد</th>
-                    <th>مدل</th>
+                    <th class="border">ردیف</th>
+                    <th class="border">کارکرد</th>
+                    <th class="border">مدل</th>
                 </tr>
             </thead>
             <tbody>
     ';
 
-        if ($cars) {
+
+        if ($cars->isNotEmpty()) {
             foreach ($cars as $key => $car) {
                 $html .= '
                 <tr>

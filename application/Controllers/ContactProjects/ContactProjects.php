@@ -100,10 +100,12 @@ class ContactProjects extends ControllerScheme
             'project_code' => $customerContact->createProjectCode($data['contact_id']),
             'payment_type' => $data['payment_type'],
             'purchase_type' => $data['purchase_type'],
+            'purchase_source' => $data['purchase_source'],
             'industry_type_id' => $data['industry_type_id'],
             'user_id' => userObject()->userId,
         ];
         $addProject = ContactProjectsModel::query()->create($makeData);
+
         if (isset($data['projectRequest'])) {
             if ($addProject) {
                 foreach ($data['projectRequest'] as $item) {

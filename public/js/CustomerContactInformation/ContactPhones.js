@@ -92,5 +92,21 @@ $(function () {
         }
     })
 
+    $('#phoneTableBody').on('input','.phone_number',function () {
+        let phoneNumber = $(this).val();
+        if (phoneNumber.length === 11) {
+            $.ajax({
+                url: '/ContactPhones/checkPhoneNumber',
+                type: 'GET',
+                dataType: 'json',
+                data: {phoneNumber},
+                success: result => {
+                    if (result.massage === 'duplicate') {
+                        window.location.href = '/CustomerContactInformation/contactDetail/'+result.contact_id;
+                    }
+                }
+            })
+        }
+    })
 
 })

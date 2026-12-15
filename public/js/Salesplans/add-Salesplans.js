@@ -2,7 +2,7 @@ $(function() {
     const productItem = $('.productItem');
 
 
-    let counter = 0;
+    let counter = window.productCounter || 0;
 
     const ProductDataInputs = () => {
         counter++;

@@ -2,6 +2,7 @@
 
 namespace App\Models\SalesplansModel;
 
+use App\Models\SalesPlansProductsModel\SalesPlansProductsModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -24,4 +25,8 @@ class SalesplansModel extends Model
         'user_id',
     ];
 
+    public function products()
+    {
+        return $this->hasMany(SalesPlansProductsModel::class, 'sales_plan_id', 'id');
+    }
 }

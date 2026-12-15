@@ -92,9 +92,9 @@ class CustomersRequest extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         //name this model
-        view->setModel();
+        view->setModel(CustomersRequestModel::query()->find($id));
         view->ui([
-            //'js/CustomersRequest/edit-CustomersRequest'
+            'js/CustomersRequest/edit-CustomersRequest'
         ], [], [
             //var
         ])->display('CustomersRequest/edit-CustomersRequest.tpl');
