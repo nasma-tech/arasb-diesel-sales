@@ -2,7 +2,6 @@
 
 namespace App\Controllers\Salesplans;
 
-use App\Controllers\CarsModel\CarsModel;
 use App\Controllers\scheme\ControllerScheme;
 use App\Models\CarsBrandModel\CarsBrandModel;
 use App\Models\CarsGroupModel\CarsGroupModel;
@@ -63,6 +62,11 @@ class Salesplans extends ControllerScheme
         $data = $this->requestArray();
         $add = SalesplansModel::query()->create([
             'supplier_company_id' => $data['supplier_company_id'],
+            'sales_plan_title' => $data['sales_plan_title'],
+            'expire_date' => (($data['expire_date']) ? dateTimeHelper->convertDateToTimestamp($data['expire_date']) : null),
+            'available_quantity' => (($data['available_quantity']) ? $data['available_quantity'] : null),
+            'payment_method' => $data['payment_method'],
+            'expire_type' => $data['expire_type'],
             'status' => $data['status'],
             'user_id' => userObject()->userId
         ]);
@@ -76,14 +80,14 @@ class Salesplans extends ControllerScheme
                     'car_tip_id' => $product['car_tip_id'],
                 ]);
             }
-            if ($addProduct){
-                $upload = fileHelper->fileUpload('Salesplans', 'sales_plan_file' ,$add->id);
+            if ($addProduct) {
+                $upload = fileHelper->fileUpload('Salesplans', 'sales_plan_file', $add->id);
                 if ($upload) {
                     $add->sales_plan_file = $upload;
                     $add->sales_plan_serial_number = jdate('Ym', time()) . $add->id;
-                    if ($add->save()){
+                    if ($add->save()) {
                         $this->successCallBack('main');
-                    }else{
+                    } else {
                         $this->failedCallBack('main');
                     }
                 }
@@ -131,8 +135,13 @@ class Salesplans extends ControllerScheme
                 return;
             }
 
+            $salesPlan->sales_plan_title = $data['sales_plan_title'];
             $salesPlan->supplier_company_id = $data['supplier_company_id'];
             $salesPlan->status = $data['status'];
+            $salesPlan->expire_type = $data['expire_type'];
+            $salesPlan->expire_date = (($data['expire_date']) ? dateTimeHelper->convertDateToTimestamp($data['expire_date']) : null);
+            $salesPlan->available_quantity = (($data['available_quantity']) ? $data['available_quantity'] : null);
+            $salesPlan->payment_method = $data['payment_method'];
 
             if (!$salesPlan->save()) {
                 throw new \Exception();
@@ -205,19 +214,20 @@ class Salesplans extends ControllerScheme
             $this->failedCallBack('/Salesplans/main');
         }
     }
+
     public function changeStatus()
     {
         $id = $this->requestArray()['id'];
         $changeStatus = SalesplansModel::query()->find($id);
         $status = (($changeStatus->status == 0) ? 1 : 0);
         if (!$changeStatus) {
-            echo json_encode(['massage' => 'notFound','status'=>$status], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['massage' => 'notFound', 'status' => $status], JSON_UNESCAPED_UNICODE);
         }
         $changeStatus->status = $status;
         if ($changeStatus->save()) {
-            echo json_encode(['massage' => 'success','status'=>$status], JSON_UNESCAPED_UNICODE);
-        }else{
-            echo json_encode(['massage' => 'failed','status'=>$status], JSON_UNESCAPED_UNICODE);
+            echo json_encode(['massage' => 'success', 'status' => $status], JSON_UNESCAPED_UNICODE);
+        } else {
+            echo json_encode(['massage' => 'failed', 'status' => $status], JSON_UNESCAPED_UNICODE);
         }
     }
 
@@ -257,7 +267,7 @@ class Salesplans extends ControllerScheme
                     <td>' . htmlspecialchars($salesplan->sales_plan_serial_number ?? '') . '</td>
                     <td>' . htmlspecialchars($supplierCompanies ?? '') . '</td>
                     <td>
-                        <a href="' . htmlspecialchars( '/Storage/Salesplans/'.$salesplan->id.'/'.$salesplan->sales_plan_file ?? '') . '" target="_blank">
+                        <a href="' . htmlspecialchars('/Storage/Salesplans/' . $salesplan->id . '/' . $salesplan->sales_plan_file ?? '') . '" target="_blank">
                             مشاهده فایل
                         </a>
                     </td>

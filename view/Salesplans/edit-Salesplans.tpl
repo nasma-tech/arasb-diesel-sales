@@ -131,24 +131,16 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-md-3 mt-2 date">
+                                        <div class="col-md-3 mt-2 date" style="{(($getData->expire_type == 3)?' display: none':'')}">
                                             <label for="expire_date">تاریخ انقضا</label>
-                                            <input type="text" value="{jdate('Y/m/d',$getData->expire_date)}" class="form-control" id="expire_date" name="expire_date">
+                                            <input type="text" value="{(($getData->expire_date)?jdate('Y/m/d',$getData->expire_date):'')}" class="form-control" id="expire_date" name="expire_date">
                                         </div>
 
-                                        <div class="col-md-3 mt-2 quantity">
+                                        <div class="col-md-3 mt-2 quantity"  style="{(($getData->expire_type == 2)?' display: none':'')}">
                                             <label for="available_quantity">تعداد موجود</label>
                                             <input type="text" value="{$getData->available_quantity}" class="form-control" id="available_quantity" name="available_quantity">
                                         </div>
 
-                                        <div class="col-md-2 mt-4 statusDiv">
-                                            <input type="hidden" id="status" name="status" value="0">
-                                            <label for="sales_plan_file">وضعیت طرح</label>
-                                            <span type="button"
-                                                  class="btn btn-icon rounded-circle btn-light-success changeStatus">
-                                                     <i class="bx bx-check"></i>
-                                            </span>
-                                        </div>
 
                                         <div class="col-md-2 mt-4 statusDiv">
                                             <input type="hidden"
