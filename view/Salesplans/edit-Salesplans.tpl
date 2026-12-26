@@ -40,7 +40,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="sales_plan_title">عنوان طرح فروش</label>
                                             <input type="text"
                                                    class="form-control"
@@ -50,7 +50,7 @@
                                                    required>
                                         </div>
 
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="supplier_company_id">شرکت ارائه کننده طرح</label>
                                             <select class="select2 form-control"
                                                     name="supplier_company_id"
@@ -67,7 +67,7 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="sales_plan_file">فایل طرح</label>
 
                                             <div class="input-group">
@@ -82,7 +82,6 @@
                                                             class="btn btn-outline-primary showSalesPlanFile"
                                                             data-source="/Storage/Salesplans/{$getData->id}/{$getData->sales_plan_file}">
                                                         <i class="bx bx-show"></i>
-                                                        نمایش فایل
                                                     </button>
                                                 </div>
                                             </div>
@@ -111,7 +110,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="payment_method">روش پرداخت</label>
                                             <select class="select2 form-control"
                                                     name="payment_method"
@@ -121,6 +120,34 @@
                                                 <option value="1" {if $getData->payment_method == 1}selected{/if}>نقد</option>
                                                 <option value="2" {if $getData->payment_method == 2}selected{/if}>اقساط</option>
                                             </select>
+                                        </div>
+
+                                        <div class="col-md-3 mt-2">
+                                            <label for="expire_type">انقضا بر اساس</label>
+                                            <select class="select2" name="expire_type" id="expire_type">
+                                                <option {(($getData->expire_type == 1)?'selected':'')} value="1">تاریخ و تعداد</option>
+                                                <option {(($getData->expire_type == 2)?'selected':'')} value="2">تاریخ</option>
+                                                <option {(($getData->expire_type == 3)?'selected':'')} value="3">تعداد</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-3 mt-2 date">
+                                            <label for="expire_date">تاریخ انقضا</label>
+                                            <input type="text" value="{jdate('Y/m/d',$getData->expire_date)}" class="form-control" id="expire_date" name="expire_date">
+                                        </div>
+
+                                        <div class="col-md-3 mt-2 quantity">
+                                            <label for="available_quantity">تعداد موجود</label>
+                                            <input type="text" value="{$getData->available_quantity}" class="form-control" id="available_quantity" name="available_quantity">
+                                        </div>
+
+                                        <div class="col-md-2 mt-4 statusDiv">
+                                            <input type="hidden" id="status" name="status" value="0">
+                                            <label for="sales_plan_file">وضعیت طرح</label>
+                                            <span type="button"
+                                                  class="btn btn-icon rounded-circle btn-light-success changeStatus">
+                                                     <i class="bx bx-check"></i>
+                                            </span>
                                         </div>
 
                                         <div class="col-md-2 mt-4 statusDiv">
