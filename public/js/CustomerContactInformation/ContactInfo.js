@@ -138,7 +138,6 @@ $(function () {
         })
     })
 
-
     //follow up
     $("#state_id").getOptions({
         urlAddress: "/cities/getFilterCities", callback: result => {
@@ -154,4 +153,44 @@ $(function () {
         $(".selectContactTypeButton")[0].click()
     }
 
+
+    // convertToContract
+    $('.convertToContract').on('click', function () {
+
+        let id = $(this).data('id');
+        let contact = $(this).data('contact');
+
+        Swal.fire({
+            title: 'تبدیل به قرارداد',
+            text: 'آیا از تبدیل این پروژه به قرارداد اطمینان دارید؟',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'بله، ادامه بده',
+            cancelButtonText: 'انصراف',
+            reverseButtons: true,
+
+            preConfirm: () => {
+                return $.ajax({
+                    url: '/SalesContracts/convertToContract',
+                    method: 'POST',
+                    data: {
+                        id: id,
+                        contact: contact
+                    }
+                }).then(
+                    function (response) {
+                        return response;
+                    },
+                    function (error) {
+                        Swal.showValidationMessage('خطا در تبدیل پروژه به قرارداد');
+                        return false;
+                    }
+                );
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = '/CustomerContactInformation/contactDetail/' + contact;
+            }
+        });
+    });
 })

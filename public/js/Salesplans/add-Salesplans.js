@@ -1,6 +1,28 @@
 $(function() {
     const productItem = $('.productItem');
+    const available_quantity = $('#available_quantity');
+    const expire_date = $('#expire_date');
+    const quantity = $('.quantity');
+    const date = $('.date');
 
+    available_quantity.numberInput()
+    expire_date.datePicker()
+
+    $('#expire_type').on('change', function() {
+        let value = $(this).val();
+        if (value == 1) {
+            quantity.show()
+            date.show()
+        }else if(value == 2) {
+            quantity.hide()
+            date.show()
+            available_quantity.val('')
+        }else if(value == 3) {
+            quantity.show()
+            date.hide()
+            expire_date.val('')
+        }
+    })
 
     let counter = window.productCounter || 0;
 

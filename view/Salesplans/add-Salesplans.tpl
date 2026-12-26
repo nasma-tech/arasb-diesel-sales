@@ -30,12 +30,12 @@
                                                 <div class="divider-text">اطلاعات طرح</div>
                                             </div>
                                         </div>
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="sales_plan_title">عنوان طرح فروش</label>
                                             <input type="text" class="form-control" id="sales_plan_title"
                                                    name="sales_plan_title">
                                         </div>
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="supplier_company_id">شرکت
                                                 ارایه کننده
                                                 طرحت</label>
@@ -48,12 +48,12 @@
                                                 {/foreach}
                                             </select>
                                         </div>
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="sales_plan_file">فایل طرح</label>
                                             <input type="file" class="form-control" name="sales_plan_file"
                                                    id="sales_plan_file">
                                         </div>
-                                        <div class="col-md-4 mt-2">
+                                        <div class="col-md-3 mt-2">
                                             <label for="payment_method">روش پرداخت</label>
                                             <select type="text" class="select2" name="payment_method"
                                                     required
@@ -64,6 +64,26 @@
 
                                             </select>
                                         </div>
+
+                                        <div class="col-md-3 mt-2">
+                                            <label for="expire_type">انقضا بر اساس</label>
+                                            <select class="select2" name="expire_type" id="expire_type">
+                                                <option value="1">تاریخ و تعداد</option>
+                                                <option value="2">تاریخ</option>
+                                                <option value="3">تعداد</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-3 mt-2 date">
+                                            <label for="expire_date">تاریخ انقضا</label>
+                                            <input type="text" class="form-control" id="expire_date" name="expire_date">
+                                        </div>
+
+                                        <div class="col-md-3 mt-2 quantity">
+                                            <label for="available_quantity">تعداد موجود</label>
+                                            <input type="text" class="form-control" id="available_quantity" name="available_quantity">
+                                        </div>
+
                                         <div class="col-md-2 mt-4 statusDiv">
                                             <input type="hidden" id="status" name="status" value="0">
                                             <label for="sales_plan_file">وضعیت طرح</label>

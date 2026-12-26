@@ -345,3 +345,17 @@ $router->mount('/Salesplans', function () use ($router) {
 $router->mount('/Exits', function () use ($router) {
     dynamicRoute($router, App\Controllers\Exits\Exits::class);
 });
+$router->mount('/SalesContracts', function () use ($router) {
+    dynamicRoute($router, App\Controllers\SalesContracts\SalesContracts::class,[
+        [
+            'method' => 'POST',
+            'path' => "/convertToContract",
+            'action' => 'convertToContract'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/SalesProcess(/\d+)",
+            'action' => 'SalesProcess'
+        ]
+    ]);
+});
