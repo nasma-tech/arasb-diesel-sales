@@ -752,7 +752,7 @@ $(window).on("load", function () {
 
 	registrationChart.render();
 
-	// Sales Chart
+	// SalesContracts Chart
 	// ---------------------
 	var salesChartOptions = {
 		chart: {

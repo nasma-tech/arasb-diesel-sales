@@ -3,6 +3,7 @@
 namespace App\Models\UserModel;
 
 use App\Models\RoleModel\RoleModel;
+use App\Models\UserIdentityModel\UserIdentityModel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -30,6 +31,13 @@ class UserModel extends Model
 
     public function roleData()
     {
-        return $this->hasOne(RoleModel::class, 'id', 'role_id');
+        return $this->belongsTo(RoleModel::class, 'role_id', 'id');
     }
+
+    public function userIdentityData()
+    {
+        return $this->hasOne(UserIdentityModel::class, 'user_account_id', 'id');
+    }
+
+
 }

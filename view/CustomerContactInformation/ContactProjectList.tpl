@@ -43,6 +43,12 @@
                                                     <i class="bx bx-circle text-primary mr-1"></i>
                                                     پیگیری
                                                 </a>
+
+                                                <a class="dropdown-item text-success convertToContract" style="cursor: pointer"
+                                                   data-id="{$item.id}" data-contact="{$contactData.id}">
+                                                    <i class="bx bx-file text-success mr-1"></i>
+                                                    تبدیل به قرارداد
+                                                </a>
                                             </div>
                                         </div>
                                     </td>

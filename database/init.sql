@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 8.4.10, for Linux (x86_64)
+-- MySQL dump 10.13  Distrib 8.4.11, for Linux (x86_64)
 --
--- Host: localhost    Database: erp2
+-- Host: localhost    Database: erp
 -- ------------------------------------------------------
--- Server version	8.4.10
+-- Server version	8.4.11
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -16,6 +16,819 @@
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 
 --
+-- Table structure for table `CarsBrand`
+--
+
+DROP TABLE IF EXISTS `CarsBrand`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `CarsBrand` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `CarsBrand_users_id_fk` (`user_id`),
+  CONSTRAINT `CarsBrand_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='برند خودروها';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `CarsBrand`
+--
+
+LOCK TABLES `CarsBrand` WRITE;
+/*!40000 ALTER TABLE `CarsBrand` DISABLE KEYS */;
+INSERT INTO `CarsBrand` VALUES (1,'ایران خودرو',1,'2026-10-21 12:26:31','2026-10-21 12:26:31',NULL),(2,'سایپا',1,'2026-10-21 12:26:40','2026-10-21 12:26:40',NULL);
+/*!40000 ALTER TABLE `CarsBrand` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `CarsGroup`
+--
+
+DROP TABLE IF EXISTS `CarsGroup`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `CarsGroup` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `CarsGroup_users_id_fk` (`user_id`),
+  CONSTRAINT `CarsGroup_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='گروه خودروها';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `CarsGroup`
+--
+
+LOCK TABLES `CarsGroup` WRITE;
+/*!40000 ALTER TABLE `CarsGroup` DISABLE KEYS */;
+INSERT INTO `CarsGroup` VALUES (1,'سواری',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(2,'وانت',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(3,'ون',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(4,'مینی‌بوس',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(5,'اتوبوس',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(6,'کامیونت',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(7,'کامیون',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(8,'کشنده',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(9,'تریلر',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(10,'موتورسیکلت',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(11,'ماشین‌آلات راه‌سازی',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(12,'ماشین‌آلات کشاورزی',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL),(13,'سایر',1,'2026-10-15 08:13:27','2026-10-15 08:13:27',NULL);
+/*!40000 ALTER TABLE `CarsGroup` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `CarsModel`
+--
+
+DROP TABLE IF EXISTS `CarsModel`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `CarsModel` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `car_group_id` int unsigned DEFAULT NULL,
+  `car_brand_id` int unsigned DEFAULT NULL,
+  `title` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `CarsModel_CarsBrand_id_fk` (`car_brand_id`),
+  KEY `CarsModel_CarsGroup_id_fk` (`car_group_id`),
+  KEY `CarsModel_users_id_fk` (`user_id`),
+  CONSTRAINT `CarsModel_CarsBrand_id_fk` FOREIGN KEY (`car_brand_id`) REFERENCES `CarsBrand` (`id`),
+  CONSTRAINT `CarsModel_CarsGroup_id_fk` FOREIGN KEY (`car_group_id`) REFERENCES `CarsGroup` (`id`),
+  CONSTRAINT `CarsModel_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='مدل خودروها';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `CarsModel`
+--
+
+LOCK TABLES `CarsModel` WRITE;
+/*!40000 ALTER TABLE `CarsModel` DISABLE KEYS */;
+INSERT INTO `CarsModel` VALUES (1,1,1,'پژو',1,'2026-10-21 12:27:12','2026-10-21 12:27:12',NULL),(2,1,2,'سمند',1,'2026-10-21 12:27:34','2026-10-21 12:27:34',NULL);
+/*!40000 ALTER TABLE `CarsModel` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `CarsTip`
+--
+
+DROP TABLE IF EXISTS `CarsTip`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `CarsTip` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `car_model_id` int unsigned DEFAULT NULL,
+  `title` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `CarsTip_CarsModel_id_fk` (`car_model_id`),
+  KEY `CarsTip_users_id_fk` (`user_id`),
+  CONSTRAINT `CarsTip_CarsModel_id_fk` FOREIGN KEY (`car_model_id`) REFERENCES `CarsModel` (`id`),
+  CONSTRAINT `CarsTip_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='تیپ خودروها';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `CarsTip`
+--
+
+LOCK TABLES `CarsTip` WRITE;
+/*!40000 ALTER TABLE `CarsTip` DISABLE KEYS */;
+INSERT INTO `CarsTip` VALUES (1,1,'206',1,'2026-10-21 12:28:23','2026-10-21 12:28:23',NULL),(2,2,'LX',1,'2026-10-21 12:28:23','2026-10-21 12:28:23',NULL);
+/*!40000 ALTER TABLE `CarsTip` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `Companies`
+--
+
+DROP TABLE IF EXISTS `Companies`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `Companies` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `national_ID` varchar(191) DEFAULT NULL COMMENT 'شناسه ملی شرکت',
+  `company_name` varchar(255) DEFAULT NULL,
+  `establishment_date` varchar(191) DEFAULT NULL COMMENT 'تاریخ تاسیس',
+  `company_status` tinyint(1) DEFAULT NULL COMMENT 'فعال : 1 | غیر فعال : 0',
+  `registration_number` varchar(191) DEFAULT NULL,
+  `economic_code` varchar(255) DEFAULT NULL,
+  `address` text,
+  `postal_code` varchar(191) DEFAULT NULL,
+  `lat` varchar(191) DEFAULT NULL,
+  `lang` varchar(191) DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='شرکت ها';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `Companies`
+--
+
+LOCK TABLES `Companies` WRITE;
+/*!40000 ALTER TABLE `Companies` DISABLE KEYS */;
+INSERT INTO `Companies` VALUES (1,'09156156156156','عنوان شرکت','1405/05/20',1,'1380/05/05','1919188489489','خیابان قریشی شمالی-خیابان 37 غربی-کوچه طباطبایی شمالی-کوچه فرشته-ساختمان غزل واحد 2','3176676645',NULL,NULL,'2026-10-27 13:07:40','2026-10-27 13:07:40',NULL);
+/*!40000 ALTER TABLE `Companies` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactAcquisitionSources`
+--
+
+DROP TABLE IF EXISTS `ContactAcquisitionSources`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactAcquisitionSources` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ContactAcquisitionSources_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactAcquisitionSources_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=36 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='منابع جذب مخاطب';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactAcquisitionSources`
+--
+
+LOCK TABLES `ContactAcquisitionSources` WRITE;
+/*!40000 ALTER TABLE `ContactAcquisitionSources` DISABLE KEYS */;
+INSERT INTO `ContactAcquisitionSources` VALUES (1,'معرفی توسط مشتری',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(2,'معرفی توسط همکار',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(3,'معرفی توسط نماینده فروش',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(4,'معرفی توسط شریک تجاری',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(5,'معرفی توسط دوستان و آشنایان',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(6,'جستجو در گوگل',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(7,'وب ‌سایت شرکت',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(8,'تبلیغات اینترنتی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(9,'شبکه‌های اجتماعی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(10,'اینستاگرام',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(11,'تلگرام',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(12,'لینکدین',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(13,'واتساپ',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(14,'تبلیغات تلویزیونی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(15,'تبلیغات رادیویی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(16,'تبلیغات روزنامه و مجلات',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(17,'تبلیغات محیطی و بیلبورد',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(18,'نمایشگاه',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(19,'همایش و رویداد تجاری',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(20,'تماس تلفنی ورودی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(21,'تماس تلفنی خروجی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(22,'پیامک تبلیغاتی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(23,'ایمیل تبلیغاتی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(24,'مراجعه حضوری',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(25,'بازدید کارشناس فروش',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(26,'بازاریابی حضوری',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(27,'بازاریابی تلفنی',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(28,'مناقصه و مزایده',1,'2026-10-15 08:30:43','2026-10-15 08:30:43',NULL),(29,'سامانه‌های تجاری و B2B',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL),(30,'دایرکتوری مشاغل',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL),(31,'مشتری قدیمی',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL),(32,'همکاری قبلی',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL),(33,'تمدید قرارداد',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL),(34,'سایر',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL),(35,'نامشخص',1,'2026-10-15 08:30:44','2026-10-15 08:30:44',NULL);
+/*!40000 ALTER TABLE `ContactAcquisitionSources` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactCompanyLinks`
+--
+
+DROP TABLE IF EXISTS `ContactCompanyLinks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactCompanyLinks` (
+  `contact_id` int unsigned DEFAULT NULL,
+  `company_id` int unsigned DEFAULT NULL,
+  KEY `ContactCompanyLinks_Contacts_id_fk` (`contact_id`),
+  KEY `ContactCompanyLinks_Companies_id_fk` (`company_id`),
+  CONSTRAINT `ContactCompanyLinks_Companies_id_fk` FOREIGN KEY (`company_id`) REFERENCES `Companies` (`id`),
+  CONSTRAINT `ContactCompanyLinks_Contacts_id_fk` FOREIGN KEY (`contact_id`) REFERENCES `Contacts` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='جدول چند به چند برای مشخص کردن شرکت ها و اتصال به مشتریان';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactCompanyLinks`
+--
+
+LOCK TABLES `ContactCompanyLinks` WRITE;
+/*!40000 ALTER TABLE `ContactCompanyLinks` DISABLE KEYS */;
+INSERT INTO `ContactCompanyLinks` VALUES (4,1);
+/*!40000 ALTER TABLE `ContactCompanyLinks` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactPhoneLabel`
+--
+
+DROP TABLE IF EXISTS `ContactPhoneLabel`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactPhoneLabel` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `type` varchar(191) DEFAULT NULL,
+  `has_social_network` tinyint(1) DEFAULT '0' COMMENT 'میتواند شبکه اجتماعی داشته باشد : بله : 1 | خیر : 0',
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='برچسب تماس مخاطبین';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactPhoneLabel`
+--
+
+LOCK TABLES `ContactPhoneLabel` WRITE;
+/*!40000 ALTER TABLE `ContactPhoneLabel` DISABLE KEYS */;
+INSERT INTO `ContactPhoneLabel` VALUES (1,'موبایل',1,1,'2026-10-19 09:39:28','2026-10-19 09:39:28',NULL),(2,'تلفن ثابت',0,1,'2026-10-19 09:39:55','2026-10-19 09:39:55',NULL),(3,'کارخانه',0,1,'2026-10-19 09:39:55','2026-10-19 09:39:55',NULL);
+/*!40000 ALTER TABLE `ContactPhoneLabel` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactPhones`
+--
+
+DROP TABLE IF EXISTS `ContactPhones`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactPhones` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `contact_id` int unsigned DEFAULT NULL,
+  `contact_phone_label_id` int unsigned DEFAULT NULL,
+  `phone_number` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ContactPhones_ContactPhoneLabel_id_fk` (`contact_phone_label_id`),
+  KEY `ContactPhones_Contacts_id_fk` (`contact_id`),
+  KEY `ContactPhones_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactPhones_ContactPhoneLabel_id_fk` FOREIGN KEY (`contact_phone_label_id`) REFERENCES `ContactPhoneLabel` (`id`),
+  CONSTRAINT `ContactPhones_Contacts_id_fk` FOREIGN KEY (`contact_id`) REFERENCES `Contacts` (`id`),
+  CONSTRAINT `ContactPhones_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='شماره تماس های مخاطبین';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactPhones`
+--
+
+LOCK TABLES `ContactPhones` WRITE;
+/*!40000 ALTER TABLE `ContactPhones` DISABLE KEYS */;
+INSERT INTO `ContactPhones` VALUES (1,1,1,'09123656458',1,'2026-10-27 05:11:10','2026-10-27 05:11:10',NULL),(2,1,2,'02165212545',1,'2026-10-27 05:11:10','2026-10-27 05:11:10',NULL),(3,2,3,'02636565844',1,'2026-10-27 05:46:27','2026-10-27 05:46:27',NULL),(4,3,2,'02141546546',1,'2026-10-27 05:47:30','2026-10-27 05:47:30',NULL),(5,4,1,'09359200113',1,'2026-10-27 13:07:40','2026-10-27 13:07:40',NULL),(6,1,1,'02615156156',1,'2026-10-27 13:46:56','2026-10-27 13:46:56',NULL),(7,1,2,'02164564894',1,'2026-10-27 13:47:13','2026-10-27 13:47:13',NULL),(8,1,2,'02116149851',1,'2026-10-27 13:48:31','2026-10-27 13:48:31',NULL),(9,1,1,'09123656458',1,'2026-10-27 13:48:41','2026-10-27 13:48:41',NULL),(10,3,1,'09124158156',1,'2026-10-27 16:25:39','2026-10-27 16:25:39',NULL);
+/*!40000 ALTER TABLE `ContactPhones` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactProjectRequests`
+--
+
+DROP TABLE IF EXISTS `ContactProjectRequests`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactProjectRequests` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `contact_project_id` int unsigned DEFAULT NULL,
+  `car_group_id` int unsigned DEFAULT NULL,
+  `car_brand_id` int unsigned DEFAULT NULL,
+  `car_model_id` int unsigned DEFAULT NULL,
+  `car_tip_id` int unsigned DEFAULT NULL,
+  `request_amount` varchar(50) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ContactProjectRequests_CarsBrand_id_fk` (`car_brand_id`),
+  KEY `ContactProjectRequests_CarsGroup_id_fk` (`car_group_id`),
+  KEY `ContactProjectRequests_CarsModel_id_fk` (`car_model_id`),
+  KEY `ContactProjectRequests_CarsTip_id_fk` (`car_tip_id`),
+  KEY `ContactProjectRequests_ContactProjects_id_fk` (`contact_project_id`),
+  KEY `ContactProjectRequests_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactProjectRequests_CarsBrand_id_fk` FOREIGN KEY (`car_brand_id`) REFERENCES `CarsBrand` (`id`),
+  CONSTRAINT `ContactProjectRequests_CarsGroup_id_fk` FOREIGN KEY (`car_group_id`) REFERENCES `CarsGroup` (`id`),
+  CONSTRAINT `ContactProjectRequests_CarsModel_id_fk` FOREIGN KEY (`car_model_id`) REFERENCES `CarsModel` (`id`),
+  CONSTRAINT `ContactProjectRequests_CarsTip_id_fk` FOREIGN KEY (`car_tip_id`) REFERENCES `CarsTip` (`id`),
+  CONSTRAINT `ContactProjectRequests_ContactProjects_id_fk` FOREIGN KEY (`contact_project_id`) REFERENCES `ContactProjects` (`id`),
+  CONSTRAINT `ContactProjectRequests_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='درخواست های پروژه خرید';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactProjectRequests`
+--
+
+LOCK TABLES `ContactProjectRequests` WRITE;
+/*!40000 ALTER TABLE `ContactProjectRequests` DISABLE KEYS */;
+INSERT INTO `ContactProjectRequests` VALUES (1,1,1,2,2,2,'1',1,'2026-10-27 05:11:10','2026-10-27 05:11:10',NULL),(2,2,1,1,1,1,'1',1,'2026-10-27 05:47:30','2026-10-27 05:47:30',NULL),(3,3,1,1,1,1,'5',1,'2026-10-27 07:01:59','2026-10-27 07:01:59',NULL),(4,4,1,2,2,2,'3',1,'2026-10-27 07:02:27','2026-10-27 07:02:27',NULL),(5,5,1,1,1,1,'2',1,'2026-10-27 07:34:10','2026-10-27 07:34:10',NULL),(6,1,1,1,1,1,'2',1,'2026-10-27 07:36:07','2026-10-27 07:36:07',NULL),(7,1,1,1,1,1,'12',1,'2026-10-27 07:38:48','2026-10-27 07:38:48',NULL),(8,2,2,1,1,1,'5',1,'2026-10-27 07:39:04','2026-10-27 07:39:04',NULL),(9,3,2,2,2,2,'5',1,'2026-10-27 07:39:28','2026-10-27 07:39:28',NULL),(10,4,2,2,2,2,'1',1,'2026-10-27 12:34:30','2026-10-27 12:34:30',NULL),(11,4,1,2,2,2,'1',1,'2026-10-27 12:34:30','2026-10-27 12:34:30',NULL),(12,5,1,1,1,1,'34',1,'2026-10-27 12:43:18','2026-10-27 12:43:18',NULL),(13,7,1,2,2,2,'3',1,'2026-10-27 12:44:06','2026-10-27 12:44:06',NULL),(14,10,2,1,1,1,'1',1,'2026-10-27 13:07:40','2026-10-27 13:07:40',NULL);
+/*!40000 ALTER TABLE `ContactProjectRequests` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactProjects`
+--
+
+DROP TABLE IF EXISTS `ContactProjects`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactProjects` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `contact_id` int unsigned DEFAULT NULL,
+  `project_code` varchar(255) DEFAULT NULL,
+  `payment_type` tinyint(1) DEFAULT '1' COMMENT 'نحوه پرداخت | نقد : 1 | اقساط : 2',
+  `purchase_type` tinyint(1) DEFAULT '1' COMMENT 'نوع خرید | نو : 1 | کارکرده : 2',
+  `industry_type_id` int unsigned DEFAULT NULL,
+  `expert_id` int unsigned DEFAULT NULL COMMENT 'کاربر پیگیر کننده (چون این پروژه ها را میتوان به هر کارشناسی ارجاع داد)',
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ContactProjects_Contacts_id_fk` (`contact_id`),
+  KEY `ContactProjects_IndustryType_id_fk` (`industry_type_id`),
+  KEY `ContactProjects_users_id_fk` (`expert_id`),
+  KEY `ContactProjects_users_id_fk_2` (`user_id`),
+  CONSTRAINT `ContactProjects_Contacts_id_fk` FOREIGN KEY (`contact_id`) REFERENCES `Contacts` (`id`),
+  CONSTRAINT `ContactProjects_IndustryType_id_fk` FOREIGN KEY (`industry_type_id`) REFERENCES `IndustryType` (`id`),
+  CONSTRAINT `ContactProjects_users_id_fk` FOREIGN KEY (`expert_id`) REFERENCES `users` (`id`),
+  CONSTRAINT `ContactProjects_users_id_fk_2` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='پروژه های مربوط به محاطب';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactProjects`
+--
+
+LOCK TABLES `ContactProjects` WRITE;
+/*!40000 ALTER TABLE `ContactProjects` DISABLE KEYS */;
+INSERT INTO `ContactProjects` VALUES (1,1,'140511',1,1,1,NULL,1,'2026-10-27 07:38:48','2026-10-27 07:38:48',NULL),(2,1,'140512',2,2,2,NULL,1,'2026-10-27 07:39:04','2026-10-27 07:39:04',NULL),(3,1,'140513',1,1,2,NULL,1,'2026-10-27 07:39:28','2026-10-27 07:39:28',NULL),(4,3,'140531',2,1,1,NULL,1,'2026-10-27 12:34:30','2026-10-27 12:34:30',NULL),(5,3,'140532',2,2,1,NULL,1,'2026-10-27 12:43:18','2026-10-27 12:43:18',NULL),(6,3,'140533',2,1,2,NULL,1,'2026-10-27 12:43:48','2026-10-27 12:43:48',NULL),(7,3,'140534',2,2,1,NULL,1,'2026-10-27 12:44:06','2026-10-27 12:44:06',NULL),(8,3,'140535',1,2,1,NULL,1,'2026-10-27 12:46:38','2026-10-27 12:46:38',NULL),(9,3,'140536',1,2,1,NULL,1,'2026-10-27 12:46:46','2026-10-27 12:46:46',NULL),(10,4,'140541',1,1,1,NULL,1,'2026-10-27 13:07:40','2026-10-27 13:07:40',NULL);
+/*!40000 ALTER TABLE `ContactProjects` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactProjectsComments`
+--
+
+DROP TABLE IF EXISTS `ContactProjectsComments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactProjectsComments` (
+  `id` int unsigned DEFAULT NULL,
+  `contact_project_id` int unsigned DEFAULT NULL,
+  `comment` text,
+  `edit_comment` json DEFAULT NULL COMMENT 'هر بار که کامنت ویرایش  شود به این ستون یک جیسون اضافه میشود از حالت قبلی',
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  KEY `ContactProjectsComments_ContactProjects_id_fk` (`contact_project_id`),
+  KEY `ContactProjectsComments_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactProjectsComments_ContactProjects_id_fk` FOREIGN KEY (`contact_project_id`) REFERENCES `ContactProjects` (`id`),
+  CONSTRAINT `ContactProjectsComments_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='کامنت های مرتبط با پروژه های مخاطبین';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactProjectsComments`
+--
+
+LOCK TABLES `ContactProjectsComments` WRITE;
+/*!40000 ALTER TABLE `ContactProjectsComments` DISABLE KEYS */;
+/*!40000 ALTER TABLE `ContactProjectsComments` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactProjectsFollowUp`
+--
+
+DROP TABLE IF EXISTS `ContactProjectsFollowUp`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactProjectsFollowUp` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `contact_project_id` int unsigned DEFAULT NULL,
+  `FollowUp_action_id` int unsigned DEFAULT NULL,
+  `next_followUp_date` varchar(191) DEFAULT NULL,
+  `followUp_description` text,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ContactProjectsFollowUp_ContactProjects_id_fk` (`contact_project_id`),
+  KEY `ContactProjectsFollowUp_FollowUpActionsTitle_id_fk` (`FollowUp_action_id`),
+  KEY `ContactProjectsFollowUp_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactProjectsFollowUp_ContactProjects_id_fk` FOREIGN KEY (`contact_project_id`) REFERENCES `ContactProjects` (`id`),
+  CONSTRAINT `ContactProjectsFollowUp_FollowUpActionsTitle_id_fk` FOREIGN KEY (`FollowUp_action_id`) REFERENCES `FollowUpActionsTitle` (`id`),
+  CONSTRAINT `ContactProjectsFollowUp_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='پیگیری های پروژه';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactProjectsFollowUp`
+--
+
+LOCK TABLES `ContactProjectsFollowUp` WRITE;
+/*!40000 ALTER TABLE `ContactProjectsFollowUp` DISABLE KEYS */;
+INSERT INTO `ContactProjectsFollowUp` VALUES (1,1,2,'1793219400','توضیحات',1,'2026-10-27 05:11:10',NULL),(2,2,9,'1794342600','توضیحات',1,'2026-10-27 05:47:30',NULL),(3,1,1,'1793046600','یصشیصش',1,'2026-10-27 11:47:33',NULL),(4,1,1,'1794256200','یصشیصش',1,'2026-10-27 11:47:48',NULL),(5,1,1,'1794256200','یصشیصش',1,'2026-10-27 11:48:03',NULL),(6,1,3,'1792873800','یصشیصشdwa',1,'2026-10-27 11:48:46',NULL),(7,1,3,'1794861000','dwadwa',1,'2026-10-27 11:49:03',NULL),(8,1,3,'1793046600','dwadwa',1,'2026-10-27 11:49:16',NULL),(9,1,3,'1794342600','dwadwa',1,'2026-10-27 11:49:31',NULL),(10,4,8,'1793046600','12345',1,'2026-10-27 12:35:20',NULL),(11,4,1,'1793651400','dwada',1,'2026-10-27 13:02:36',NULL),(12,10,2,'1792873800','dwa',1,'2026-10-27 13:07:40',NULL),(13,1,2,'1793651400','dwadwa',1,'2026-10-27 14:06:10',NULL),(14,4,3,'1793046600','tetst',1,'2026-10-27 16:26:08',NULL),(15,1,10,'1793046600','dwadwa',1,'2026-10-27 16:37:02',NULL),(16,1,1,'1793046600','dwadwadaw',1,'2026-10-27 16:37:25',NULL);
+/*!40000 ALTER TABLE `ContactProjectsFollowUp` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactProjectsFollowUpActions`
+--
+
+DROP TABLE IF EXISTS `ContactProjectsFollowUpActions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactProjectsFollowUpActions` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `contact_project_followUp_id` int unsigned DEFAULT NULL,
+  `followUp_description` text,
+  `action_time` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `ContactProjectsFollowUpActions_pk` (`contact_project_followUp_id`),
+  KEY `ContactProjectsFollowUpActions_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactProjectsFollowUpActions_ContactProjectsFollowUp_id_fk` FOREIGN KEY (`contact_project_followUp_id`) REFERENCES `ContactProjectsFollowUp` (`id`),
+  CONSTRAINT `ContactProjectsFollowUpActions_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='پیگیری های انجام شده';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactProjectsFollowUpActions`
+--
+
+LOCK TABLES `ContactProjectsFollowUpActions` WRITE;
+/*!40000 ALTER TABLE `ContactProjectsFollowUpActions` DISABLE KEYS */;
+INSERT INTO `ContactProjectsFollowUpActions` VALUES (1,3,'dwadwa','1793115562',1,'2026-10-27 15:39:22',NULL),(3,8,'یصشیصش','1793115757',1,'2026-10-27 15:42:37',NULL),(4,6,'test','1793118202',1,'2026-10-27 16:23:22',NULL),(5,14,'dwadwa','1793118381',1,'2026-10-27 16:26:21',NULL),(6,15,'dwadwada','1793119028',1,'2026-10-27 16:37:08',NULL),(7,16,'test','1793119079',1,'2026-10-27 16:37:59',NULL);
+/*!40000 ALTER TABLE `ContactProjectsFollowUpActions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactProjectsReferral`
+--
+
+DROP TABLE IF EXISTS `ContactProjectsReferral`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactProjectsReferral` (
+  `id` int unsigned DEFAULT NULL,
+  `contact_project_id` int unsigned DEFAULT NULL,
+  `from_user_id` int unsigned DEFAULT NULL COMMENT 'کاربر ارجاع دهنده',
+  `to_user_id` int unsigned DEFAULT NULL COMMENT 'کاربر ارجاع گیرنده پروژه',
+  `user_id` int unsigned DEFAULT NULL COMMENT 'کاربری که اکشن ارجاع را انجام میدهد',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  KEY `ContactProjectsReferral_ContactProjects_id_fk` (`contact_project_id`),
+  KEY `ContactProjectsReferral_users_id_fk` (`from_user_id`),
+  KEY `ContactProjectsReferral_users_id_fk_2` (`to_user_id`),
+  KEY `ContactProjectsReferral_users_id_fk_3` (`user_id`),
+  CONSTRAINT `ContactProjectsReferral_ContactProjects_id_fk` FOREIGN KEY (`contact_project_id`) REFERENCES `ContactProjects` (`id`),
+  CONSTRAINT `ContactProjectsReferral_users_id_fk` FOREIGN KEY (`from_user_id`) REFERENCES `users` (`id`),
+  CONSTRAINT `ContactProjectsReferral_users_id_fk_2` FOREIGN KEY (`to_user_id`) REFERENCES `users` (`id`),
+  CONSTRAINT `ContactProjectsReferral_users_id_fk_3` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='لاگ ارجاع های پروژهای مخاطبین';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactProjectsReferral`
+--
+
+LOCK TABLES `ContactProjectsReferral` WRITE;
+/*!40000 ALTER TABLE `ContactProjectsReferral` DISABLE KEYS */;
+/*!40000 ALTER TABLE `ContactProjectsReferral` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactSocialNetworks`
+--
+
+DROP TABLE IF EXISTS `ContactSocialNetworks`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactSocialNetworks` (
+  `contact_phone_id` int unsigned DEFAULT NULL,
+  `social_network_id` int unsigned DEFAULT NULL,
+  KEY `ContactSocialNetworks_ContactPhones_id_fk` (`contact_phone_id`),
+  KEY `ContactSocialNetworks_SocialNetworksList_id_fk` (`social_network_id`),
+  CONSTRAINT `ContactSocialNetworks_ContactPhones_id_fk` FOREIGN KEY (`contact_phone_id`) REFERENCES `ContactPhones` (`id`),
+  CONSTRAINT `ContactSocialNetworks_SocialNetworksList_id_fk` FOREIGN KEY (`social_network_id`) REFERENCES `SocialNetworksList` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='شبکه های اجتماعی شماره مخاطبین';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactSocialNetworks`
+--
+
+LOCK TABLES `ContactSocialNetworks` WRITE;
+/*!40000 ALTER TABLE `ContactSocialNetworks` DISABLE KEYS */;
+INSERT INTO `ContactSocialNetworks` VALUES (1,1),(1,2),(1,3),(1,6),(5,2),(5,3),(5,4),(6,1),(6,2),(6,5),(6,6),(9,3),(9,4),(10,3);
+/*!40000 ALTER TABLE `ContactSocialNetworks` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `Contacts`
+--
+
+DROP TABLE IF EXISTS `Contacts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `Contacts` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `contact_code` varchar(191) DEFAULT NULL COMMENT 'کد مشتری',
+  `first_name` varchar(191) DEFAULT NULL,
+  `last_name` varchar(191) DEFAULT NULL,
+  `contact_type` tinyint(1) DEFAULT NULL COMMENT 'نوع مشتری | حقیقی : 1 | حقوقی : 2',
+  `national_code` varchar(191) DEFAULT NULL,
+  `state_id` int unsigned DEFAULT NULL,
+  `city_id` int unsigned DEFAULT NULL,
+  `contact_group_id` int unsigned DEFAULT NULL,
+  `contact_acquisition_source_id` int unsigned DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `Contacts_cities_id_fk` (`city_id`),
+  KEY `Contacts_states_id_fk` (`state_id`),
+  KEY `Contacts_users_id_fk` (`user_id`),
+  KEY `Contacts_ContactAcquisitionSources_id_fk` (`contact_acquisition_source_id`),
+  KEY `Contacts_ContactsGroup_id_fk` (`contact_group_id`),
+  CONSTRAINT `Contacts_cities_id_fk` FOREIGN KEY (`city_id`) REFERENCES `cities` (`id`),
+  CONSTRAINT `Contacts_ContactAcquisitionSources_id_fk` FOREIGN KEY (`contact_acquisition_source_id`) REFERENCES `ContactAcquisitionSources` (`id`),
+  CONSTRAINT `Contacts_ContactsGroup_id_fk` FOREIGN KEY (`contact_group_id`) REFERENCES `ContactsGroup` (`id`),
+  CONSTRAINT `Contacts_states_id_fk` FOREIGN KEY (`state_id`) REFERENCES `states` (`id`),
+  CONSTRAINT `Contacts_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='جدول مخاطبین';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `Contacts`
+--
+
+LOCK TABLES `Contacts` WRITE;
+/*!40000 ALTER TABLE `Contacts` DISABLE KEYS */;
+INSERT INTO `Contacts` VALUES (1,'986066','محمد','حاتمی',1,'0311005438',2,63,3,2,1,'2026-10-27 05:11:10','2026-10-27 05:11:10',NULL),(2,'920564','lpln','hrnhld',1,'0311005438',2,65,2,26,1,'2026-10-27 05:46:27','2026-10-27 05:46:27',NULL),(3,'255277','محمد','اکرمی',1,'0311005438',17,1171,2,12,1,'2026-10-27 05:47:30','2026-10-27 05:47:30',NULL),(4,'439766','سامان','مختاری',2,NULL,NULL,NULL,1,2,1,'2026-10-27 13:07:40','2026-10-27 13:07:40',NULL);
+/*!40000 ALTER TABLE `Contacts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ContactsGroup`
+--
+
+DROP TABLE IF EXISTS `ContactsGroup`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ContactsGroup` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ContactsGroup_users_id_fk` (`user_id`),
+  CONSTRAINT `ContactsGroup_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='گروه مشتریان';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ContactsGroup`
+--
+
+LOCK TABLES `ContactsGroup` WRITE;
+/*!40000 ALTER TABLE `ContactsGroup` DISABLE KEYS */;
+INSERT INTO `ContactsGroup` VALUES (1,'پلاتینی',1,'2026-10-15 08:26:15','2026-10-15 08:26:15',NULL),(2,'طلایی',1,'2026-10-15 08:26:15','2026-10-15 08:26:15',NULL),(3,'نقره ای',1,'2026-10-15 08:26:15','2026-10-15 08:26:15',NULL),(4,'برنزی',1,'2026-10-15 08:26:15','2026-10-15 08:26:15',NULL);
+/*!40000 ALTER TABLE `ContactsGroup` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `FollowUpActionsTitle`
+--
+
+DROP TABLE IF EXISTS `FollowUpActionsTitle`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `FollowUpActionsTitle` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) DEFAULT NULL,
+  `color` char(30) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `FollowUpActionsTitle_users_id_fk` (`user_id`),
+  CONSTRAINT `FollowUpActionsTitle_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `FollowUpActionsTitle`
+--
+
+LOCK TABLES `FollowUpActionsTitle` WRITE;
+/*!40000 ALTER TABLE `FollowUpActionsTitle` DISABLE KEYS */;
+INSERT INTO `FollowUpActionsTitle` VALUES (1,'تماس مجدد','#60A5FA',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(2,'جلسه آنلاین','#A78BFA',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(3,'بازدید','#4ADE80',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(4,'ارسال کاتالوگ','#2DD4BF',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(5,'ارسال رزومه','#38BDF8',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(6,'ارسال پروپوزال','#FBBF24',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(7,'ارجاع به کارشناس','#FB923C',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(8,'ارسال پیشفاکتور','#34D399',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(9,'جلسه حضوری','#F472B6',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(10,'آپلود اطلاعات','#6366F1',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL),(11,'درحال پیگیری','#3B82F6',1,'2026-10-19 12:27:24','2026-10-19 12:27:24',NULL);
+/*!40000 ALTER TABLE `FollowUpActionsTitle` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `IndustryType`
+--
+
+DROP TABLE IF EXISTS `IndustryType`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `IndustryType` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(191) DEFAULT NULL COMMENT 'عنوان',
+  `user_id` int DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` varchar(191) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='نوع صنعت';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `IndustryType`
+--
+
+LOCK TABLES `IndustryType` WRITE;
+/*!40000 ALTER TABLE `IndustryType` DISABLE KEYS */;
+INSERT INTO `IndustryType` VALUES (1,'غذایی',1,'2026-10-19 11:59:50','2026-10-19 11:59:50',NULL),(2,'داروئی',1,'2026-10-19 11:59:50','2026-10-19 11:59:50',NULL);
+/*!40000 ALTER TABLE `IndustryType` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ManagementSalesApprovals`
+--
+
+DROP TABLE IF EXISTS `ManagementSalesApprovals`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ManagementSalesApprovals` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `sale_approval_type` tinyint(1) DEFAULT '1' COMMENT 'نوع مصوبه | کارخانه : 1 | پارکینگ : 2',
+  `sale_approval_expire_type` tinyint(1) DEFAULT '0' COMMENT 'نوع انقضا مصوبه| آزاد : 0 | تاریخ : 1 | تعداد : 2',
+  `sale_approvals_code` varchar(255) DEFAULT NULL,
+  `supplier_company_id` int unsigned DEFAULT NULL,
+  `status` tinyint(1) DEFAULT NULL,
+  `document` varchar(255) DEFAULT NULL,
+  `start_date` varchar(191) DEFAULT NULL,
+  `end_date` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ManagementSalesApprovals_SupplierCompanies_id_fk` (`supplier_company_id`),
+  KEY `ManagementSalesApprovals_users_id_fk` (`user_id`),
+  CONSTRAINT `ManagementSalesApprovals_SupplierCompanies_id_fk` FOREIGN KEY (`supplier_company_id`) REFERENCES `SupplierCompanies` (`id`),
+  CONSTRAINT `ManagementSalesApprovals_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='مصوبات فروش';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ManagementSalesApprovals`
+--
+
+LOCK TABLES `ManagementSalesApprovals` WRITE;
+/*!40000 ALTER TABLE `ManagementSalesApprovals` DISABLE KEYS */;
+INSERT INTO `ManagementSalesApprovals` VALUES (1,1,0,'',1,NULL,NULL,NULL,NULL,1,'2026-10-29 09:13:02','2026-10-29 09:13:02',NULL),(2,1,0,'',1,NULL,NULL,NULL,NULL,1,'2026-10-29 09:13:19','2026-10-29 09:13:19',NULL);
+/*!40000 ALTER TABLE `ManagementSalesApprovals` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `ManagementSalesApprovalsProducts`
+--
+
+DROP TABLE IF EXISTS `ManagementSalesApprovalsProducts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `ManagementSalesApprovalsProducts` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `sales_approval_product_id` int unsigned DEFAULT NULL,
+  `car_group_id` int unsigned DEFAULT NULL,
+  `car_brand_id` int unsigned DEFAULT NULL,
+  `car_model_id` int unsigned DEFAULT NULL,
+  `car_tip_id` int unsigned DEFAULT NULL,
+  `count_product` char(10) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `ManagementSalesApprovalsProducts_CarsBrand_id_fk` (`car_brand_id`),
+  KEY `ManagementSalesApprovalsProducts_CarsGroup_id_fk` (`car_group_id`),
+  KEY `ManagementSalesApprovalsProducts_CarsModel_id_fk` (`car_model_id`),
+  KEY `ManagementSalesApprovalsProducts_CarsTip_id_fk` (`car_tip_id`),
+  KEY `ManagementSalesApprovalsProducts_users_id_fk` (`user_id`),
+  KEY `ManagementSalesApprovalsProducts_ManagementSalesApprovals_id_fk` (`sales_approval_product_id`),
+  CONSTRAINT `ManagementSalesApprovalsProducts_CarsBrand_id_fk` FOREIGN KEY (`car_brand_id`) REFERENCES `CarsBrand` (`id`),
+  CONSTRAINT `ManagementSalesApprovalsProducts_CarsGroup_id_fk` FOREIGN KEY (`car_group_id`) REFERENCES `CarsGroup` (`id`),
+  CONSTRAINT `ManagementSalesApprovalsProducts_CarsModel_id_fk` FOREIGN KEY (`car_model_id`) REFERENCES `CarsModel` (`id`),
+  CONSTRAINT `ManagementSalesApprovalsProducts_CarsTip_id_fk` FOREIGN KEY (`car_tip_id`) REFERENCES `CarsTip` (`id`),
+  CONSTRAINT `ManagementSalesApprovalsProducts_ManagementSalesApprovals_id_fk` FOREIGN KEY (`sales_approval_product_id`) REFERENCES `ManagementSalesApprovals` (`id`),
+  CONSTRAINT `ManagementSalesApprovalsProducts_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='محصولات مصوبه';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `ManagementSalesApprovalsProducts`
+--
+
+LOCK TABLES `ManagementSalesApprovalsProducts` WRITE;
+/*!40000 ALTER TABLE `ManagementSalesApprovalsProducts` DISABLE KEYS */;
+/*!40000 ALTER TABLE `ManagementSalesApprovalsProducts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `SocialNetworksList`
+--
+
+DROP TABLE IF EXISTS `SocialNetworksList`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SocialNetworksList` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) DEFAULT NULL,
+  `icon` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `SocialNetworksList_users_id_fk` (`user_id`),
+  CONSTRAINT `SocialNetworksList_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='لیست شبکه های اجتماعی';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `SocialNetworksList`
+--
+
+LOCK TABLES `SocialNetworksList` WRITE;
+/*!40000 ALTER TABLE `SocialNetworksList` DISABLE KEYS */;
+INSERT INTO `SocialNetworksList` VALUES (1,'روبیکا','robika.png',1,'2026-10-25 05:12:37','2026-10-25 05:12:37',NULL),(2,'ایتا','eitta.png',1,'2026-10-25 05:12:37','2026-10-25 05:12:37',NULL),(3,'بله','bale.png',1,'2026-10-25 05:12:37','2026-10-25 05:12:37',NULL),(4,'تلگرام','telegram.png',1,'2026-10-25 05:13:11','2026-10-25 05:13:11',NULL),(5,'واتساپ','whatsapp.png',1,'2026-10-25 05:13:11','2026-10-25 05:13:11',NULL),(6,'اینستاگرام','instagram.png',1,'2026-10-25 05:13:11','2026-10-25 05:13:11',NULL);
+/*!40000 ALTER TABLE `SocialNetworksList` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `SupplierCompaniesModel`
+--
+
+DROP TABLE IF EXISTS `SupplierCompanies`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SupplierCompanies` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `company_name` varchar(191) DEFAULT NULL,
+  `company_logo` varchar(191) DEFAULT NULL,
+  `user_id` int unsigned DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `deleted_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `SupplierCompanies_users_id_fk` (`user_id`),
+  CONSTRAINT `SupplierCompanies_users_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='شرکت های تامین کننده';
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `SupplierCompaniesModel`
+--
+
+LOCK TABLES `SupplierCompanies` WRITE;
+/*!40000 ALTER TABLE `SupplierCompaniesModel` DISABLE KEYS */;
+INSERT INTO `SupplierCompanies` VALUES (1,'ایران‌خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(2,'سایپا',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(3,'پارس‌خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(4,'گروه بهمن',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(5,'بهمن موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(6,'مدیران خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(7,'کرمان موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(8,'خودروسازان بم',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(9,'فردا موتورز',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(10,'آرین پارس موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(11,'صنایع خودروسازی ایلیا',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(12,'دیار خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(13,'سانیار موتور پارسیان',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(14,'مکث موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(15,'مانیان خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(16,'شتابران خودرو پرشیا',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(17,'نوین ماهان (نبکا)',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(18,'کارمانیا',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(19,'مرتب خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(20,'خودروسازی راین',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(21,'زاگرس خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(22,'سیف خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(23,'سناباد خودرو توس',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(24,'آرتابان موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(25,'ایستا موتور ارس',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(26,'ایلیا پارس کیان',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(27,'آرین موتور پویا',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(28,'آرتاتاک موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(29,'آراد خودروی هرمز',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(30,'ائل خودرو ارس',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(31,'توان خودرو',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(32,'توسعه صنعت دستان',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(33,'توسعه لوتوس',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(34,'راهبر شار ویژن',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(35,'فامیلی موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(36,'گلرنگ موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(37,'کیهان موتور آریا',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(38,'نام‌آوران گلستان',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(39,'ایکس موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL),(40,'صنایع خودروسازی جیران موتور',NULL,1,'2026-10-28 10:25:47','2026-10-28 10:25:47',NULL);
+/*!40000 ALTER TABLE `SupplierCompaniesModel` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `bank_identifiers`
 --
 
@@ -25,8 +838,8 @@ DROP TABLE IF EXISTS `bank_identifiers`;
 CREATE TABLE `bank_identifiers` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `bank_id` int unsigned NOT NULL,
-  `type` enum('card_bin','iban_code') COLLATE utf8mb4_persian_ci NOT NULL,
-  `value` varchar(16) COLLATE utf8mb4_persian_ci NOT NULL,
+  `type` enum('card_bin','iban_code') CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `value` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -58,7 +871,7 @@ DROP TABLE IF EXISTS `banks`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `banks` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -88,7 +901,7 @@ DROP TABLE IF EXISTS `blood_types`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `blood_types` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -119,12 +932,12 @@ DROP TABLE IF EXISTS `cartable_definitions`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `cartable_definitions` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `form_persian_title` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
-  `form_english_title` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `form_persian_title` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `form_english_title` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
   `cartable_schema` json DEFAULT NULL,
-  `cartable_model` varchar(255) COLLATE utf8mb3_persian_ci DEFAULT NULL,
-  `view_address` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL COMMENT 'view address',
-  `service_address` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `cartable_model` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `view_address` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL COMMENT 'view address',
+  `service_address` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
   `user_id` int NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -152,9 +965,9 @@ DROP TABLE IF EXISTS `cities`;
 CREATE TABLE `cities` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `state_id` int unsigned NOT NULL,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `latitude` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `longitude` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `latitude` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `longitude` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -186,11 +999,11 @@ DROP TABLE IF EXISTS `colors`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `colors` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `ral_code` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
-  `name` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
-  `persian_name` varchar(255) COLLATE utf8mb3_persian_ci DEFAULT NULL,
-  `rgb_color` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
-  `hex` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `ral_code` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `name` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `persian_name` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `rgb_color` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `hex` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
   `color_status` int NOT NULL DEFAULT '0' COMMENT 'وضعیت | 1 : فعال | 0 : غیر فعال',
   `user_id` int DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -219,7 +1032,7 @@ DROP TABLE IF EXISTS `corporate_emails`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `corporate_emails` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `mail_address` varchar(254) COLLATE utf8mb4_persian_ci NOT NULL,
+  `mail_address` varchar(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -249,7 +1062,7 @@ DROP TABLE IF EXISTS `corporate_internal_extensions`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `corporate_internal_extensions` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `internal_extension` varchar(20) COLLATE utf8mb4_persian_ci NOT NULL,
+  `internal_extension` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -279,10 +1092,10 @@ DROP TABLE IF EXISTS `countries`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `countries` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `persian_title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `english_title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `area_code` varchar(10) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `abbreviated_name` varchar(10) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `persian_title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `english_title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `area_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `abbreviated_name` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -313,7 +1126,7 @@ DROP TABLE IF EXISTS `dependent_relation_types`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `dependent_relation_types` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -343,7 +1156,7 @@ DROP TABLE IF EXISTS `icons`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `icons` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8mb3_persian_ci NOT NULL,
+  `title` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1067 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_persian_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -367,8 +1180,8 @@ DROP TABLE IF EXISTS `issuing_places`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `issuing_places` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `code` varchar(3) COLLATE utf8mb4_persian_ci NOT NULL,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `code` varchar(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -398,10 +1211,10 @@ DROP TABLE IF EXISTS `mailbox_queue`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `mailbox_queue` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `mail_subject` varchar(191) COLLATE utf8mb4_persian_ci DEFAULT NULL COMMENT 'موضوع ایمیل',
-  `mail_receiver_address` varchar(191) COLLATE utf8mb4_persian_ci DEFAULT NULL COMMENT 'آدرس ایمیل مقصد',
+  `mail_subject` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL COMMENT 'موضوع ایمیل',
+  `mail_receiver_address` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL COMMENT 'آدرس ایمیل مقصد',
   `mail_cc_address_data` json DEFAULT NULL COMMENT 'آدرس cc',
-  `mail_body` longtext COLLATE utf8mb4_persian_ci COMMENT 'محتویات ایمیل',
+  `mail_body` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci COMMENT 'محتویات ایمیل',
   `mail_attachment` json DEFAULT NULL COMMENT 'ضمیمه های ایمیل',
   `status` int DEFAULT NULL COMMENT 'وضعیت ارسال |-1: کنسل شده | 0: در صف ارسال | 1:در حال  ارسال | 2: ارسال شده | 3: لغو ارسال',
   `status_log` json DEFAULT NULL,
@@ -429,7 +1242,7 @@ DROP TABLE IF EXISTS `marital_status_types`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `marital_status_types` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -461,9 +1274,9 @@ DROP TABLE IF EXISTS `menus`;
 CREATE TABLE `menus` (
   `id` int NOT NULL AUTO_INCREMENT,
   `menu_parent` int NOT NULL COMMENT 'منو والد است یا خیر | بله : 0 | زیر مجموعه منو دیگر : میشود آیدی همین جدول',
-  `menu_persian_name` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL COMMENT 'نام منو به فارسی',
-  `menu_english_name` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL COMMENT 'نام منو به لاتین',
-  `menu_icon` varchar(191) COLLATE utf8mb3_persian_ci DEFAULT NULL,
+  `menu_persian_name` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL COMMENT 'نام منو به فارسی',
+  `menu_english_name` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL COMMENT 'نام منو به لاتین',
+  `menu_icon` varchar(191) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci DEFAULT NULL,
   `parent_menu_priority_order` int DEFAULT '0',
   `child_menu_priority_order` int DEFAULT '0',
   `hide_menu` tinyint DEFAULT '0' COMMENT 'قابل مشاهده بودن منو | قابل مشاهده : 0 | غیر قابل مشاهده : 1',
@@ -472,7 +1285,7 @@ CREATE TABLE `menus` (
   `updated_at` datetime DEFAULT (now()),
   `deleted_at` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_persian_ci COMMENT='لیست منو ها';
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_persian_ci COMMENT='لیست منو ها';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -481,7 +1294,7 @@ CREATE TABLE `menus` (
 
 LOCK TABLES `menus` WRITE;
 /*!40000 ALTER TABLE `menus` DISABLE KEYS */;
-INSERT INTO `menus` VALUES (1,0,'داشبورد','dashboard','bxs-customize',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(2,0,'تنظیمات','settings','bxs-cog',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(3,0,'اطلاعات پایه','BaseInformation','bx-align-justify',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(4,2,'کاربران','users','bx-user',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(5,2,'دسترسی ها','roles','bx-command',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(6,3,'کشور ها','countries','bxs-planet',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(7,3,'استان ها','states','bxs-shield',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(8,3,'شهرها','cities','bx-buildings',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(9,3,'واحد ها','Units','bx-border-right',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(10,3,'رنگ ها','colors','bx-brush-alt',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(11,2,'منوها','MenuList','bx-align-right',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(12,3,'تعریف کارتابل','CartableDefinition','bx-archive-out',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(13,0,'منابع انسانی','Humanresources','bxs-user-detail',0,0,0,1,'2026-10-10 09:36:24','2026-10-10 09:36:24',NULL),(15,3,'محل صدور','IssuingPlace','bxs-check-square',0,0,0,1,'2026-10-12 12:08:27','2026-10-12 12:08:27',NULL);
+INSERT INTO `menus` VALUES (1,0,'داشبورد','dashboard','bxs-customize',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(2,0,'تنظیمات','settings','bxs-cog',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(3,0,'اطلاعات پایه','BaseInformation','bx-align-justify',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(4,2,'کاربران','users','bx-user',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(5,2,'دسترسی ها','roles','bx-command',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(6,3,'کشور ها','countries','bxs-planet',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(7,3,'استان ها','states','bxs-shield',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(8,3,'شهرها','cities','bx-buildings',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(9,3,'واحد ها','Units','bx-border-right',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(10,3,'رنگ ها','colors','bx-brush-alt',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(11,2,'منوها','MenuList','bx-align-right',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(12,3,'تعریف کارتابل','CartableDefinition','bx-archive-out',0,0,0,1,'2026-10-08 13:48:38','2026-10-08 13:48:38',NULL),(13,0,'منابع انسانی','Humanresources','bxs-user-detail',0,0,0,1,'2026-10-10 09:36:24','2026-10-10 09:36:24',NULL),(15,3,'محل صدور','IssuingPlace','bxs-check-square',0,0,0,1,'2026-10-12 12:08:27','2026-10-12 12:08:27',NULL),(16,0,'مرکز تماس','CallCenters','bx-phone',0,0,0,1,'2026-10-14 07:31:37','2026-10-14 07:31:37',NULL),(17,16,'اطلاعات تماس مشتریان','CustomerContactInformation','bx-user',0,0,0,1,'2026-10-14 07:33:03','2026-10-14 07:33:03',NULL),(18,0,'تنظیمات فروش','SalesSettings','bx-grid-alt',0,0,0,1,'2026-10-27 16:48:38','2026-10-27 16:48:38',NULL),(19,18,'مدیریت مصوبات فروش','ManagementSalesApprovals','bx-file',0,0,0,1,'2026-10-27 16:50:09','2026-10-27 16:50:09',NULL);
 /*!40000 ALTER TABLE `menus` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -494,7 +1307,7 @@ DROP TABLE IF EXISTS `military_status_types`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `military_status_types` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -517,6 +1330,33 @@ INSERT INTO `military_status_types` VALUES (1,'پایان خدمت',1,'2026-10-1
 UNLOCK TABLES;
 
 --
+-- Table structure for table `phinxlog`
+--
+
+DROP TABLE IF EXISTS `phinxlog`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `phinxlog` (
+  `version` bigint NOT NULL,
+  `migration_name` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `start_time` timestamp NULL DEFAULT NULL,
+  `end_time` timestamp NULL DEFAULT NULL,
+  `breakpoint` tinyint(1) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`version`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `phinxlog`
+--
+
+LOCK TABLES `phinxlog` WRITE;
+/*!40000 ALTER TABLE `phinxlog` DISABLE KEYS */;
+INSERT INTO `phinxlog` VALUES (20261111051924,'CreateUsersTable','2026-11-11 05:48:20','2026-11-11 05:48:20',0);
+/*!40000 ALTER TABLE `phinxlog` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `roles`
 --
 
@@ -525,7 +1365,7 @@ DROP TABLE IF EXISTS `roles`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `roles` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `access_json` json DEFAULT NULL,
   `status` tinyint(1) DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
@@ -559,11 +1399,11 @@ DROP TABLE IF EXISTS `states`;
 CREATE TABLE `states` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `country_id` int unsigned NOT NULL,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `area_code` varchar(10) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `latitude` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `longitude` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `hc_key` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL COMMENT 'کدگذاری نقشه ایران برای دریافت گزارش',
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `area_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `latitude` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `longitude` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `hc_key` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL COMMENT 'کدگذاری نقشه ایران برای دریافت گزارش',
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -587,6 +1427,34 @@ INSERT INTO `states` VALUES (1,102,'آذربایجان شرقی','041','37.90357
 UNLOCK TABLES;
 
 --
+-- Table structure for table `testSaman`
+--
+
+DROP TABLE IF EXISTS `testSaman`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `testSaman` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(190) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `testSaman`
+--
+
+LOCK TABLES `testSaman` WRITE;
+/*!40000 ALTER TABLE `testSaman` DISABLE KEYS */;
+/*!40000 ALTER TABLE `testSaman` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `units`
 --
 
@@ -595,8 +1463,8 @@ DROP TABLE IF EXISTS `units`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `units` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `unit_name` varchar(191) COLLATE utf8mb4_persian_ci NOT NULL,
-  `unit_symbol` varchar(191) COLLATE utf8mb4_persian_ci NOT NULL,
+  `unit_name` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `unit_symbol` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -626,15 +1494,15 @@ CREATE TABLE `user_addresses` (
   `user_identity_id` int unsigned NOT NULL,
   `is_default` tinyint(1) NOT NULL DEFAULT '0',
   `city_id` int unsigned NOT NULL,
-  `main_street` varchar(150) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `side_street` varchar(150) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `alley_name` varchar(150) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `plaque` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `unit` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `complete_address` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `postal_code` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `area_code` varchar(10) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `landline_number` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `main_street` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `side_street` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `alley_name` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `plaque` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `unit` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `complete_address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `postal_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `area_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `landline_number` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -670,9 +1538,9 @@ CREATE TABLE `user_bank_accounts` (
   `user_identity_id` int unsigned NOT NULL,
   `bank_id` int unsigned NOT NULL,
   `is_default` tinyint(1) NOT NULL DEFAULT '0',
-  `card_number` varchar(19) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `account_number` varchar(50) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `iban_number` varchar(34) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `card_number` varchar(19) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `account_number` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `iban_number` varchar(34) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -707,10 +1575,10 @@ DROP TABLE IF EXISTS `user_contact_types`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `user_contact_types` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `code` varchar(50) COLLATE utf8mb4_persian_ci NOT NULL,
-  `title` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
+  `code` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `title` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `is_required` tinyint(1) NOT NULL DEFAULT '0',
-  `validation_pattern` varchar(500) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `validation_pattern` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -743,7 +1611,7 @@ CREATE TABLE `user_contacts` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `user_identity_id` int unsigned NOT NULL,
   `contact_type_id` int unsigned NOT NULL,
-  `value` varchar(255) COLLATE utf8mb4_persian_ci NOT NULL,
+  `value` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -810,12 +1678,12 @@ CREATE TABLE `user_dependents` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `user_identity_id` int unsigned NOT NULL,
   `dependent_relation_type_id` int unsigned NOT NULL,
-  `first_name` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `last_name` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `national_id` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `first_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `last_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `national_id` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `marital_status_type_id` int unsigned DEFAULT NULL,
   `birth_date` date DEFAULT NULL,
-  `phone_number` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `phone_number` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `user_id` int unsigned NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -852,12 +1720,12 @@ CREATE TABLE `user_identities` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
   `user_account_id` int unsigned NOT NULL,
   `is_iranian` tinyint(1) NOT NULL,
-  `national_id` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `national_id` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `issuing_place_id` int unsigned DEFAULT NULL,
-  `passport_number` varchar(30) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `passport_number` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `birth_date` date DEFAULT NULL,
-  `birth_place` varchar(150) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `father_name` varchar(100) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `birth_place` varchar(150) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `father_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `military_status_type_id` int unsigned DEFAULT NULL,
   `blood_type_id` int unsigned DEFAULT NULL,
   `marital_status_type_id` int unsigned DEFAULT NULL,
@@ -934,13 +1802,13 @@ DROP TABLE IF EXISTS `users`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `users` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
-  `gender` varchar(20) COLLATE utf8mb4_persian_ci DEFAULT NULL,
-  `first_name` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `last_name` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `full_name` varchar(255) COLLATE utf8mb4_persian_ci NOT NULL,
-  `username` varchar(100) COLLATE utf8mb4_persian_ci NOT NULL,
-  `password_hash` varchar(255) COLLATE utf8mb4_persian_ci NOT NULL,
-  `avatar` varchar(255) COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `gender` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
+  `first_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `last_name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `full_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `username` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `password_hash` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci DEFAULT NULL,
   `role_id` int unsigned DEFAULT '0',
   `user_id` int unsigned DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -974,9 +1842,9 @@ DROP TABLE IF EXISTS `years`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `years` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `year_value` varchar(191) COLLATE utf8mb4_persian_ci NOT NULL,
-  `from` varchar(191) COLLATE utf8mb4_persian_ci NOT NULL,
-  `to` varchar(191) COLLATE utf8mb4_persian_ci NOT NULL,
+  `year_value` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `from` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
+  `to` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_persian_ci NOT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `deleted_at` datetime DEFAULT NULL,
@@ -1002,4 +1870,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-10-13  9:52:00
+-- Dump completed on 2026-11-25 10:36:00

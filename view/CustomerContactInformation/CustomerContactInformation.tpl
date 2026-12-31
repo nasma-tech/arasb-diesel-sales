@@ -72,10 +72,6 @@
                                                            href="/CustomerContactInformation/contactDetail/{$item->id}">
                                                             <i class="bx bxs-chip mr-1 text-primary"></i> پیگیری
                                                         </a>
-                                                        <a class="dropdown-item text-danger" href="#">
-                                                            <i class="bx bx-trash text-danger mr-1"></i>
-                                                            حذف
-                                                        </a>
                                                     </div>
                                                 </div>
                                             </td>

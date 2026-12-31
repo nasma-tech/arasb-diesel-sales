@@ -1,0 +1,1251 @@
+    /* =========================================
+       WIZARD MAIN LAYOUT
+    ========================================= */
+
+#mainFormData {
+    display: grid !important;
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+        "steps content"
+        "steps actions";
+    gap: 18px;
+    direction: rtl;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background:
+            radial-gradient(ellipse at 10% 5%, rgba(116,166,218,.17), transparent 38%),
+            radial-gradient(ellipse at 95% 95%, rgba(93,143,194,.12), transparent 35%),
+            linear-gradient(135deg, rgba(247,250,255,.92), rgba(226,236,248,.88));
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow:
+            0 24px 65px rgba(37,69,105,.12),
+            inset 0 1px 0 rgba(255,255,255,.95);
+    backdrop-filter: blur(28px) saturate(145%);
+    -webkit-backdrop-filter: blur(28px) saturate(145%);
+}
+
+/* =========================================
+   STEPS PANEL
+========================================= */
+
+#mainFormData > .steps {
+    grid-area: steps;
+    float: none !important;
+    width: auto !important;
+    padding: 18px 12px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.48) !important;
+    border: 1px solid rgba(255,255,255,.78);
+    backdrop-filter: blur(26px) saturate(155%);
+    -webkit-backdrop-filter: blur(26px) saturate(155%);
+    box-shadow:
+            0 12px 35px rgba(44,76,112,.07),
+            inset 0 1px 0 rgba(255,255,255,.9),
+            inset 0 -1px 0 rgba(255,255,255,.25);
+}
+
+/* =========================================
+   STEPS CONTAINER
+========================================= */
+
+#mainFormData > .steps ul {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    margin: 0 !important;
+    padding: 5px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    background: rgba(221,233,247,.35) !important;
+    border: 1px solid rgba(255,255,255,.55) !important;
+    box-shadow: inset 0 1px 5px rgba(255,255,255,.5);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+#mainFormData > .steps ul li {
+    position: relative;
+    float: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+#mainFormData > .steps ul li + li {
+    border-top: 1px solid rgba(255,255,255,.48) !important;
+}
+
+/* =========================================
+   STEP LINKS
+========================================= */
+
+#mainFormData > .steps ul li > a {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    min-height: 65px !important;
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #536b85 !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    transition:
+            background .4s cubic-bezier(.2,.8,.2,1),
+            color .35s ease !important;
+}
+
+/* =========================================
+   BOXICONS
+========================================= */
+
+#mainFormData > .steps ul li > a .number {
+    display: none !important;
+}
+
+#mainFormData > .steps ul li > a i.bx {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    font-size: 23px;
+    border-radius: 12px;
+    color: #527fa9;
+    background: rgba(82,127,169,.10);
+    transition:
+            transform .4s cubic-bezier(.2,.8,.2,1),
+            color .35s ease,
+            background .35s ease,
+            box-shadow .35s ease;
+}
+
+/* =========================================
+   CURRENT STEP
+========================================= */
+
+#mainFormData > .steps ul li.current > a,
+#mainFormData > .steps ul li.current > a:hover,
+#mainFormData > .steps ul li.current > a:focus,
+#mainFormData > .steps ul li.current > a:active {
+    background: linear-gradient(
+            115deg,
+            rgba(62,105,150,.96),
+            rgba(34,70,108,.94)
+    ) !important;
+    color: #fff !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    box-shadow:
+            0 7px 20px rgba(36,73,110,.20),
+            inset 0 1px 0 rgba(255,255,255,.3),
+            inset 0 -1px 0 rgba(255,255,255,.08) !important;
+    animation: glassStepIn .55s cubic-bezier(.16,1,.3,1) both;
+}
+
+#mainFormData > .steps ul li.current > a i.bx {
+    color: #fff !important;
+    background: rgba(255,255,255,.2) !important;
+    box-shadow:
+            inset 0 1px 2px rgba(255,255,255,.2),
+            0 3px 10px rgba(15,35,60,.15);
+    transform: scale(1.08);
+}
+
+/* =========================================
+   VISITED STEPS
+========================================= */
+
+#mainFormData > .steps ul li.done:not(.current) > a,
+#mainFormData > .steps ul li.done:not(.current) > a:hover,
+#mainFormData > .steps ul li.done:not(.current) > a:focus {
+    background: rgba(183,207,235,.30) !important;
+    color: #315d86 !important;
+    border: 0 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45) !important;
+}
+
+#mainFormData > .steps ul li.done:not(.current) > a i.bx {
+    color: #315d86 !important;
+    background: rgba(82,127,169,.15) !important;
+}
+
+/* =========================================
+   HOVER
+========================================= */
+
+#mainFormData > .steps ul li:not(.current) > a:hover {
+    background: rgba(177,204,234,.42) !important;
+    color: #24496e !important;
+}
+
+#mainFormData > .steps ul li:not(.current) > a:hover i.bx {
+    transform: scale(1.09) rotate(-5deg);
+}
+
+/* =========================================
+   SHINE EFFECT
+========================================= */
+
+#mainFormData > .steps ul li.current > a::after {
+    content: "";
+    display: block !important;
+    position: absolute;
+    top: -80%;
+    left: -65%;
+    width: 35%;
+    height: 260%;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.23),
+            transparent
+    );
+    transform: rotate(22deg);
+    pointer-events: none;
+    animation: glassSweep .9s ease-out .12s both;
+}
+
+/* =========================================
+   CONTENT PANEL
+========================================= */
+
+#mainFormData > .content {
+    grid-area: content;
+    position: relative;
+    overflow: hidden;
+    float: none !important;
+    width: auto !important;
+    min-width: 0;
+    min-height: 350px;
+    margin: 0 !important;
+    padding: 26px !important;
+    border-radius: 18px;
+    background: rgba(255,255,255,.48) !important;
+    border: 1px solid rgba(255,255,255,.78);
+    backdrop-filter: blur(26px) saturate(155%);
+    -webkit-backdrop-filter: blur(26px) saturate(155%);
+    box-shadow:
+            0 12px 35px rgba(44,76,112,.07),
+            inset 0 1px 0 rgba(255,255,255,.9),
+            inset 0 -1px 0 rgba(255,255,255,.25);
+}
+
+#mainFormData > .content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    width: 84%;
+    height: 1px;
+    background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.95),
+            transparent
+    );
+    pointer-events: none;
+}
+
+#mainFormData > .content > .body {
+    padding: 5px !important;
+    color: #34445a;
+}
+
+#mainFormData > .content > .body.current {
+    animation: contentGlassIn .55s cubic-bezier(.16,1,.3,1) both;
+}
+
+/* =========================================
+   CONTENT TYPOGRAPHY
+========================================= */
+
+#mainFormData > .content h1,
+#mainFormData > .content h2,
+#mainFormData > .content h3,
+#mainFormData > .content h4 {
+    color: #263d59;
+    font-weight: 800;
+}
+
+#mainFormData > .content label {
+    color: #53647b;
+    font-weight: 600;
+}
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+#mainFormData > .content input,
+#mainFormData > .content select,
+#mainFormData > .content textarea {
+    color: #34445a;
+    background: rgba(255,255,255,.62) !important;
+    border: 1px solid rgba(190,207,226,.65) !important;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 3px rgba(35,55,85,.035);
+    transition: all .3s ease;
+}
+
+#mainFormData > .content input:focus,
+#mainFormData > .content select:focus,
+#mainFormData > .content textarea:focus {
+    background: rgba(255,255,255,.92) !important;
+    border-color: #6b9bc8 !important;
+    box-shadow:
+            0 0 0 4px rgba(64,112,160,.11),
+            0 4px 14px rgba(45,83,124,.07) !important;
+}
+
+#mainFormData > .content input::placeholder,
+#mainFormData > .content textarea::placeholder {
+    color: #a4afbe;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+#mainFormData > .actions {
+    grid-area: actions;
+    float: none !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 4px 4px;
+}
+
+#mainFormData > .actions ul {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+#mainFormData > .actions ul li a {
+    padding: 12px 26px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #477fae, #285b91) !important;
+    color: #fff !important;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(40,91,145,.18);
+    transition: all .3s ease;
+}
+
+#mainFormData > .actions ul li a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(40,91,145,.23);
+}
+
+#mainFormData > .actions ul li.disabled a {
+    opacity: .4;
+    pointer-events: none;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes glassStepIn {
+    0% {
+        opacity: .65;
+        transform: translateX(-8px) scale(.975);
+        filter: blur(2px);
+    }
+
+    65% {
+        transform: translateX(2px) scale(1.008);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes glassSweep {
+    0% {
+        left: -65%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 140%;
+        opacity: 0;
+    }
+}
+
+@keyframes contentGlassIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width: 768px) {
+    #mainFormData {
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "steps"
+            "content"
+            "actions";
+        padding: 10px;
+        gap: 12px;
+    }
+
+    #mainFormData > .content {
+        padding: 18px !important;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+        #mainFormData *,
+        #mainFormData *::before,
+        #mainFormData *::after,
+        #parkingInventoryModal *,
+        #parkingInventoryModal *::before,
+        #parkingInventoryModal *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* Parking Slider */
+    .parking-slider {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #f4f6f9;
+    }
+
+    .parking-images {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        direction: ltr;
+    }
+
+    .parking-images::-webkit-scrollbar {
+        display: none;
+    }
+
+    .parking-image-item {
+        flex: 0 0 100%;
+        height: 210px;
+        overflow: hidden;
+        scroll-snap-align: center;
+    }
+
+    .parking-image-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease, filter 0.4s ease;
+    }
+
+    .parking-image-item:hover img {
+        transform: scale(1.07);
+        filter: brightness(1.05);
+    }
+
+    /* Slider Buttons */
+    .parking-slider-btn {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        color: #333;
+        font-size: 22px;
+        cursor: pointer;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-50%);
+        transition: all 0.3s ease;
+    }
+
+    .parking-slider-btn:hover {
+        background: #7367f0;
+        color: #fff;
+        transform: translateY(-50%) scale(1.12);
+    }
+
+    .parking-prev {
+        left: 10px;
+    }
+
+    .parking-next {
+        right: 10px;
+    }
+
+    /* Parking Cards */
+    #parkingInventoryModal .modal-body {
+        padding: 20px;
+        background: #f5f8fc;
+    }
+
+    .parking-card {
+        height: 100%;
+        overflow: hidden;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .parking-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+    }
+
+    .parking-card .card-body {
+        padding: 15px;
+    }
+
+    .parking-card p {
+        margin-bottom: 8px;
+        font-size: 13px;
+    }
+
+    /* Parking SweetAlert */
+    .parking-swal-popup {
+        max-height: 90vh;
+    }
+
+    .parking-swal-popup .swal2-html-container {
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    .parking-swal-list {
+        text-align: right;
+    }
+
+    .parking-swal-list .parking-card {
+        height: 100%;
+        margin-bottom: 0;
+    }
+    /* Allocation Main */
+
+    .allocation-main-card {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .allocation-main-card .card-header {
+        padding: 20px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .allocation-main-card .card-body {
+        padding: 22px;
+    }
+
+    /* Allocation Type */
+
+    .allocation-type-option {
+        display: block;
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .allocation-type-option input {
+        display: none;
+    }
+
+    .allocation-type-content {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px;
+        border: 1px solid #e5e9f2;
+        border-radius: 13px;
+        transition: all 0.25s ease;
+        background: #fff;
+    }
+
+    .allocation-type-content > i:first-child {
+        font-size: 30px;
+        color: #7367f0;
+    }
+
+    .allocation-type-content span {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .allocation-type-content small {
+        color: #8992a3;
+        font-size: 12px;
+    }
+
+    .allocation-check {
+        margin-right: auto;
+        font-size: 22px;
+        color: #7367f0;
+        opacity: 0;
+    }
+
+    .allocation-type-option input:checked + .allocation-type-content {
+        border-color: #7367f0;
+        background: #f7f6ff;
+        box-shadow: 0 5px 18px rgba(115, 103, 240, 0.10);
+    }
+
+    .allocation-type-option input:checked + .allocation-type-content .allocation-check {
+        opacity: 1;
+    }
+
+    /* Allocation Selector */
+
+    .allocation-selector {
+        padding: 20px;
+        border: 1px solid #e9eaf4;
+        border-radius: 14px;
+        background: #fafaff;
+    }
+
+    .allocation-selector-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .allocation-products-list {
+        margin-top: 15px;
+    }
+
+    /* Allocation Products */
+
+    .parking-card {
+        border: 1px solid #e8edf5;
+        border-radius: 13px;
+        overflow: hidden;
+        transition: all 0.25s ease;
+    }
+
+    .parking-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    }
+
+    .parking-product-info p {
+        margin-bottom: 7px;
+        font-size: 12px;
+        color: #697386;
+    }
+
+    /* Selected Allocations */
+
+    .allocation-item {
+        border: 1px solid #e8edf5;
+        border-radius: 13px;
+        transition: all 0.25s ease;
+    }
+
+    .allocation-item:hover {
+        border-color: #c9c4ff;
+        box-shadow: 0 5px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .allocation-product-image {
+        width: 100%;
+        height: 95px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .allocation-product-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        color: #788294;
+        font-size: 12px;
+    }
+
+    .allocation-empty {
+        border: 1px dashed #dce1eb;
+        border-radius: 13px;
+        background: #fafbfe;
+    }
+
+    .allocation-empty > i {
+        font-size: 42px;
+        color: #aab2c2;
+    }
+
+    .allocation-empty h6 {
+        color: #525d70;
+    }
+
+    @media (max-width: 767px) {
+
+        .allocation-main-card .card-body {
+            padding: 14px;
+        }
+
+        .allocation-product-image {
+            height: 150px;
+            margin-bottom: 12px;
+        }
+
+    }
+
+
+    /* Main Animation */
+
+    .allocation-main-card {
+        overflow: hidden;
+        border-radius: 18px;
+        animation: allocationFadeIn .7s ease both;
+        transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .allocation-main-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(35, 55, 90, .12) !important;
+    }
+
+    .allocation-main-card .card-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(100, 116, 139, .12);
+        background: linear-gradient(120deg, #ffffff, #f5f8ff) !important;
+    }
+
+    .allocation-main-card .card-header h5 {
+        font-weight: 800;
+        color: #243b63;
+    }
+
+    .allocation-main-card .card-body {
+        padding: 25px;
+        background: linear-gradient(145deg, #ffffff, #f9fbff);
+    }
+
+    .allocation-main-card h6 {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #315b96;
+        font-weight: 800;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e8eef7;
+    }
+
+    .allocation-main-card h6 i {
+        font-size: 21px;
+        color: #4385df;
+        transition: transform .3s ease;
+    }
+
+    .allocation-main-card h6:hover i {
+        transform: rotate(-12deg) scale(1.2);
+    }
+
+    .allocation-main-card .row > div[class*="col-"] {
+        animation: allocationItemIn .55s ease both;
+    }
+
+    .allocation-main-card .row > div:nth-child(2) {
+        animation-delay: .06s;
+    }
+
+    .allocation-main-card .row > div:nth-child(3) {
+        animation-delay: .12s;
+    }
+
+    .allocation-main-card .row > div:nth-child(4) {
+        animation-delay: .18s;
+    }
+
+    .allocation-main-card .row > div:nth-child(5) {
+        animation-delay: .24s;
+    }
+
+    .allocation-main-card .row > div:nth-child(6) {
+        animation-delay: .3s;
+    }
+
+    .allocation-main-card .row > div[class*="col-"] > strong {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 8px 13px;
+        border-radius: 9px;
+        color: #263c5c;
+        background: #f0f5fc;
+        border: 1px solid #e5edf8;
+        transition: all .25s ease;
+    }
+
+    .allocation-main-card .row > div[class*="col-"] > strong:hover {
+        background: #e5efff;
+        border-color: #c5d9fa;
+        transform: translateY(-2px);
+    }
+
+    .allocation-main-card small.text-muted {
+        font-size: 12px;
+        font-weight: 600;
+        color: #8290a5 !important;
+    }
+
+    .allocation-main-card hr {
+        margin: 25px 0;
+        border-color: #e8edf5;
+        opacity: 1;
+    }
+
+    /* Iranian License Plate */
+
+    .iran-plate {
+        direction: ltr;
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        max-width: 440px;
+        min-height: 82px;
+        overflow: hidden;
+        background: #fff;
+        border: 3px solid #d8dee8;
+        border-radius: 11px;
+        box-shadow:
+                0 5px 15px rgba(20, 35, 60, .12),
+                inset 0 0 0 1px #fff;
+        transition: transform .3s ease, box-shadow .3s ease;
+        animation: plateAppear .8s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .iran-plate:hover {
+        transform: translateY(-5px) scale(1.025);
+        box-shadow: 0 13px 28px rgba(30, 55, 90, .2);
+    }
+
+    .plate-country {
+        width: 65px;
+        flex-shrink: 0;
+        background: linear-gradient(180deg, #174a9b, #0d3275);
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border-right: 2px solid #d9e3f5;
+    }
+
+    .plate-country strong {
+        font-size: 15px;
+        letter-spacing: 2px;
+        color: #fff;
+    }
+
+    .plate-country small {
+        font-size: 10px;
+        color: #dceaff;
+    }
+
+    .plate-flag {
+        width: 27px;
+        height: 18px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 2px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+    }
+
+    .plate-flag span {
+        flex: 1;
+    }
+
+    .plate-flag span:nth-child(1) {
+        background: #239b56;
+    }
+
+    .plate-flag span:nth-child(2) {
+        background: #fff;
+    }
+
+    .plate-flag span:nth-child(3) {
+        background: #da3038;
+    }
+
+    .plate-number {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 5px;
+        padding: 8px;
+        color: #151515;
+        font-family: inherit;
+        font-size: 27px;
+        font-weight: 900;
+        white-space: nowrap;
+    }
+
+    .plate-number span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .plate-letter {
+        min-width: 25px;
+        font-size: 23px;
+    }
+
+    .plate-city {
+        width: 66px;
+        flex-shrink: 0;
+        border-left: 2px solid #e2e6ed;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        background: linear-gradient(180deg, #fff, #f3f6fa);
+        color: #172b49;
+    }
+
+    .plate-city small {
+        font-size: 10px;
+        color: #7b8798;
+    }
+
+    .plate-city strong {
+        font-size: 22px;
+        font-weight: 900;
+        color: #182b47;
+    }
+
+    /* Animations */
+
+    @keyframes allocationFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes allocationItemIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes plateAppear {
+        from {
+            opacity: 0;
+            transform: translateX(25px) scale(.94);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .allocation-main-card .card-body {
+            padding: 16px;
+        }
+
+        .iran-plate {
+            max-width: 100%;
+            min-height: 68px;
+        }
+
+        .plate-country {
+            width: 52px;
+        }
+
+        .plate-number {
+            font-size: 21px;
+            gap: 2px;
+        }
+
+        .plate-city {
+            width: 52px;
+        }
+
+        .plate-city strong {
+            font-size: 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .allocation-main-card,
+        .allocation-main-card *,
+        .iran-plate {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+    /* Main Layout */
+
+    .allocation-body {
+        padding: 32px;
+    }
+
+    .allocation-section {
+        padding: 10px 0;
+    }
+
+    .allocation-section-title {
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .allocation-section-title h6 {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .allocation-section-title small {
+        font-size: 13px;
+    }
+
+    .allocation-section-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+    }
+
+    .allocation-section-icon i {
+        font-size: 27px;
+    }
+
+    /* Information Cards */
+
+    .allocation-info-grid {
+        row-gap: 10px;
+    }
+
+    .allocation-info-item {
+        min-height: 100px;
+        padding: 18px 20px;
+        gap: 13px;
+        border: 1px solid #e8edf5;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(30, 50, 80, .035);
+    }
+
+    .allocation-info-item > small {
+        font-size: 13px;
+        font-weight: 600;
+        color: #75849a;
+    }
+
+    .allocation-info-item > small i {
+        font-size: 18px;
+    }
+
+    .allocation-info-item > strong {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #263b5b;
+        font-weight: 800;
+    }
+
+    .allocation-phone {
+        font-size: 17px !important;
+        letter-spacing: .5px;
+    }
+
+    /* Customer Type */
+
+    .allocation-type-badge {
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .allocation-type-badge i {
+        font-size: 18px;
+    }
+
+    /* Allocation Source */
+
+    .allocation-source {
+        display: flex;
+        align-items: center;
+        margin: -5px 0 25px;
+    }
+
+    .allocation-source-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 11px 17px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .allocation-source-badge i {
+        font-size: 21px;
+    }
+
+    .allocation-source-badge.approved {
+        color: #1767b1;
+        background: #eaf3ff;
+        border: 1px solid #cfe2fb;
+    }
+
+    .allocation-source-badge.parking {
+        color: #168477;
+        background: #e7f7f3;
+        border: 1px solid #c8ebe2;
+    }
+
+    /* Vehicle Details */
+
+    .allocation-vehicle-details {
+        margin-top: 25px;
+        padding: 25px;
+        border-radius: 18px;
+    }
+
+    .allocation-vehicle-details .allocation-section-title {
+        margin-bottom: 25px;
+    }
+
+    /* License Plate */
+
+    .allocation-plate-label {
+        font-size: 14px;
+        margin-bottom: 13px;
+    }
+
+    .iran-plate {
+        max-width: 460px;
+        min-height: 92px;
+        border-width: 3px;
+        border-radius: 13px;
+    }
+
+    .plate-number {
+        font-size: 30px;
+        gap: 12px;
+    }
+
+    .plate-letter {
+        font-size: 27px;
+    }
+
+    .plate-city {
+        width: 75px;
+    }
+
+    .plate-city small {
+        font-size: 12px;
+    }
+
+    .plate-city strong {
+        font-size: 25px;
+    }
+
+    /* Empty States */
+
+    .allocation-empty,
+    .allocation-no-plate {
+        padding: 22px;
+        font-size: 14px;
+        border-radius: 14px;
+    }
+
+    .allocation-empty i,
+    .allocation-no-plate i {
+        font-size: 25px;
+    }
+
+    /* Section Divider */
+
+    .allocation-divider {
+        margin: 38px 0;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+        .allocation-body {
+            padding: 18px;
+        }
+
+        .allocation-info-item {
+            min-height: 85px;
+            padding: 15px;
+        }
+
+        .allocation-info-item > strong {
+            font-size: 14px;
+        }
+
+        .allocation-section-title h6 {
+            font-size: 16px;
+        }
+
+        .allocation-vehicle-details {
+            padding: 16px;
+        }
+
+        .plate-number {
+            font-size: 22px;
+            gap: 5px;
+        }
+    }

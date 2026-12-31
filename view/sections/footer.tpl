@@ -42,6 +42,11 @@
 {/if}
 <script src="{APP_URL}/public/js/library/custom.js"></script>
 
+<!-- Car Loader -->
+
+{include "public/vendors/css/carLoader/car-loader.tpl"}
+<script src="{APP_URL}/public/vendors/js/carLoader/car-loader.js"></script>
+
 
 </body>
 

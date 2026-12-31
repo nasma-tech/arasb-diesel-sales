@@ -37,11 +37,12 @@
 
 {*    template styles*}
     <link rel="stylesheet" href="/view/templates/templatesStyle.css">
-    
+    {* loader*}
+    <link rel="stylesheet" href="{APP_URL}/public/vendors/css/carLoader/car-loader.css">
+    {*end loader*}
     <script src="/public/vendors/js/vendors.min.js"></script>
     <script src="/public/vendors/libs/leaflet/leaflet.js"></script>
     <script src="/public/js/library/moment.min.js"></script>
-
 
     {if isset($cssPath)}
         {$cssPath}

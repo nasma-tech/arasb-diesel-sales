@@ -12,7 +12,36 @@ class ButtonHelper
             $this->deleteButton($params) . $this->editButton($params) . $this->viewButton($params) .
             '</div>';
     }
-
+    public function createButton(string $label = 'افزودن', string $link = 'addIndex'): ?string
+    {
+        $menuId = $this->getCurrentMenuId();
+        if (PermissionHelper::can('create', $menuId)) {
+            return "<a type='button' href='$link' class='erp-btn-add'>
+                    <i class='bx bx-plus'></i>
+                    <span>$label</span>
+                </a>";
+        }
+        return null;
+    }
+    public function customMainButton(int $id, array $customButtons = []): string
+    {
+        $customHtml = implode('', $customButtons);
+        return "
+        <div class='dropdown erp-action-menu' dir='rtl'>
+            <button type='button'
+                class='erp-action-trigger'
+                data-toggle='dropdown'
+                aria-haspopup='true'
+                aria-expanded='false'
+                aria-label='عملیات'>
+                <i class='bx bx-dots-vertical-rounded'></i>
+            </button>
+            <div class='dropdown-menu dropdown-menu-right erp-action-dropdown'>
+                {$customHtml}
+            </div>
+        </div>
+    ";
+    }
     public function refreshAndAddButton($name): string
     {
         return $this->addButton($name) . $this->refreshBtn();
@@ -94,4 +123,21 @@ class ButtonHelper
         $menu = MenuModel::query()->where('menu_english_name', '=', "$path")->first();
         return (int)$menu?->id;
     }
+    public function customButton(string $label, string $bxIcon = '', string $link = '', string $id = '', string $class = '', array $data = []): string
+    {
+        $attributes = '';
+        foreach ($data as $key => $value) {
+            $attributes .= htmlspecialchars($key, ENT_QUOTES, 'UTF-8') . '="' . htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8') . '" ';
+        }
+        return "
+        <a class='dropdown-item $class'
+           id='{$id}'
+           href='{$link}'
+           {$attributes}>
+            <i class='bx {$bxIcon}'></i>
+            <span>{$label}</span>
+        </a>
+    ";
+    }
+
 }

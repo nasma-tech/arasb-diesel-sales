@@ -119,7 +119,11 @@ class FileHelper
         }
 
         $uploadDirectory = $storageRoot . '/' . $relativePath;
-
+        error_log('UPLOAD PATH: ' . $uploadDirectory);
+        error_log('PARENT DIRECTORY: ' . dirname($uploadDirectory));
+        error_log('PARENT EXISTS: ' . (is_dir(dirname($uploadDirectory)) ? 'YES' : 'NO'));
+        error_log('PARENT WRITABLE: ' . (is_writable(dirname($uploadDirectory)) ? 'YES' : 'NO'));
+        error_log('DIRECTORY EXISTS: ' . (is_dir($uploadDirectory) ? 'YES' : 'NO'));
         if (
             !is_dir($uploadDirectory) &&
             !mkdir($uploadDirectory, 0755, true) &&
@@ -174,4 +178,58 @@ class FileHelper
         return $uploadedFiles;
     }
 
+    public function uploadFileCustom(
+        string $fileDirection,
+        array $file,
+        string $fileDirectionChild = '',
+        string $fileKey = 'payment_document'
+    ): ?string
+    {
+        $file = [
+            'name' => $file['name'][$fileKey] ?? '',
+            'type' => $file['type'][$fileKey] ?? '',
+            'tmp_name' => $file['tmp_name'][$fileKey] ?? '',
+            'error' => $file['error'][$fileKey] ?? UPLOAD_ERR_NO_FILE,
+            'size' => $file['size'][$fileKey] ?? 0,
+        ];
+
+        if ($file['error'] === UPLOAD_ERR_NO_FILE) {
+            return null;
+        }
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            throw new RuntimeException('File upload error: ' . $file['error']);
+        }
+
+        if (!is_uploaded_file($file['tmp_name'])) {
+            throw new RuntimeException('Invalid uploaded file.');
+        }
+
+        $targetDirectory = __SOURCE__ . 'Storage/' . trim($fileDirection, '/');
+
+        if ($fileDirectionChild !== '') {
+            $targetDirectory .= '/' . trim($fileDirectionChild, '/');
+        }
+
+        if (!is_dir($targetDirectory)) {
+            if (!mkdir($targetDirectory, 0777, true) && !is_dir($targetDirectory)) {
+                throw new RuntimeException('Unable to create directory: ' . $targetDirectory);
+            }
+        }
+
+        $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+        $uploadedFileName = md5($file['tmp_name']);
+
+        if ($extension !== '') {
+            $uploadedFileName .= '.' . $extension;
+        }
+
+        $targetFile = $targetDirectory . '/' . $uploadedFileName;
+
+        if (!move_uploaded_file($file['tmp_name'], $targetFile)) {
+            throw new RuntimeException('Unable to move uploaded file to: ' . $targetFile);
+        }
+
+        return $uploadedFileName;
+    }
 }

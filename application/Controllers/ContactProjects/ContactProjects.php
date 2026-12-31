@@ -88,6 +88,7 @@ class ContactProjects extends ControllerScheme
     public function add()
     {
         $data = $this->requestArray();
+
         $customerContact = new CustomerContactInformation();
         $this->checkRequired([
             'payment_type' => 'نوع پرداخت',
@@ -99,10 +100,12 @@ class ContactProjects extends ControllerScheme
             'project_code' => $customerContact->createProjectCode($data['contact_id']),
             'payment_type' => $data['payment_type'],
             'purchase_type' => $data['purchase_type'],
+            'purchase_source' => $data['purchase_source'],
             'industry_type_id' => $data['industry_type_id'],
             'user_id' => userObject()->userId,
         ];
         $addProject = ContactProjectsModel::query()->create($makeData);
+
         if (isset($data['projectRequest'])) {
             if ($addProject) {
                 foreach ($data['projectRequest'] as $item) {
@@ -118,7 +121,8 @@ class ContactProjects extends ControllerScheme
                 }
             }
         }
-        if (!$addProject) {
+
+        if ($addProject) {
             $this->successCallBack("/CustomerContactInformation/contactDetail/{$data['contact_id']}", 'پروژه با موفقیت اضافه شد');
         } else {
             $this->failedCallBack("/CustomerContactInformation/contactDetail/{$data['contact_id']}", 'افزودن پروژه با خطا مواجه شد');

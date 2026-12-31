@@ -923,7 +923,7 @@ $(document).ready(function () {
 	gaugeChart.render();
 
 
-	// Daily Sales states - Heat Map Chart
+	// Daily SalesContracts states - Heat Map Chart
 	// -----------------------------------
 	function generateData(count, yrange) {
 		var i = 0,

@@ -12,6 +12,7 @@ use App\Controllers\roles\roles;
 use App\Controllers\states\states;
 use App\Controllers\Units\Units;
 use App\Controllers\users\users;
+use App\Controllers\WorkGroups\WorkGroups;
 use Packages\View\handleHttpErrorView;
 
 
@@ -79,6 +80,11 @@ $router->mount('/users', function () use ($router) {
             'method' => 'GET',
             'path' => '/getUsersForm',
             'action' => 'getUsersForm'
+        ],
+        [
+            'method' => 'GET',
+            'path' => '/getUserOptions',
+            'action' => 'getUserOptions'
         ]
     ]);
 });
@@ -163,7 +169,7 @@ $router->mount('/IssuingPlace', function () use ($router) {
     ]);
 });
 $router->mount('/CustomerContactInformation', function () use ($router) {
-    dynamicRoute($router, CustomerContactInformation::class,[
+    dynamicRoute($router, CustomerContactInformation::class, [
         [
             'method' => 'GET',
             'path' => '/contactDetail(/\d+)?',
@@ -179,6 +185,8 @@ $router->mount('/CustomerContactInformation', function () use ($router) {
 
 $router->mount('/UserContactTypes', function () use ($router) {
     dynamicRoute($router, App\Controllers\UserContactTypes\UserContactTypes::class);
+});
+
 $router->mount('/ContactsGroup', function () use ($router) {
     dynamicRoute($router, App\Controllers\ContactsGroup\ContactsGroup::class, [
         [
@@ -250,7 +258,13 @@ $router->mount('/FollowUpActionsTitle', function () use ($router) {
     dynamicRoute($router, App\Controllers\FollowUpActionsTitle\FollowUpActionsTitle::class);
 });
 $router->mount('/ContactPhones', function () use ($router) {
-    dynamicRoute($router, App\Controllers\ContactPhones\ContactPhones::class);
+    dynamicRoute($router, App\Controllers\ContactPhones\ContactPhones::class,[
+        [
+            'method' => 'GET',
+            'path' => "/checkPhoneNumber",
+            'action' => 'checkPhoneNumber'
+        ]
+    ]);
 });
 $router->mount('/Companies', function () use ($router) {
     dynamicRoute($router, App\Controllers\Companies\Companies::class);
@@ -281,4 +295,184 @@ $router->mount('/SocialNetworksList', function () use ($router) {
             'action' => 'getSocialNetworkList'
         ]
     ]);
+});
+$router->mount('/PurchaseReluctanceFollowup', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PurchaseReluctanceFollowup\PurchaseReluctanceFollowup::class, [
+        [
+            'method' => 'POST',
+            'path' => "/referralFollowUp",
+            'action' => 'referralFollowUp'
+        ]
+    ]);
+});
+$router->mount('/CustomersRequest', function () use ($router) {
+    dynamicRoute($router, App\Controllers\CustomersRequest\CustomersRequest::class);
+});
+$router->mount('/Fishbone', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Fishbone\Fishbone::class);
+});
+$router->mount('/ContactChannel', function () use ($router) {
+    dynamicRoute($router, App\Controllers\ContactChannel\ContactChannel::class);
+});
+$router->mount('/Parkings', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Parkings\Parkings::class);
+});
+$router->mount('/ParkingInventory', function () use ($router) {
+    dynamicRoute($router, App\Controllers\ParkingInventory\ParkingInventory::class , [
+        [
+            'method' => 'POST',
+            'path' => "/parkingInventoryInquiry",
+            'action' => 'parkingInventoryInquiry'
+        ]
+    ]);
+});
+$router->mount('/Conditions', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Conditions\Conditions::class);
+});
+$router->mount('/Salesplans', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Salesplans\Salesplans::class ,[
+        [
+            'method' => 'POST',
+            'path' => "changeStatus",
+            'action' => 'changeStatus'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/activeSalesplans",
+            'action' => 'activeSalesplans'
+        ]
+    ]);
+});
+$router->mount('/Exits', function () use ($router) {
+    dynamicRoute($router, App\Controllers\Exits\Exits::class);
+});
+$router->mount('/SalesContracts', function () use ($router) {
+    dynamicRoute($router, App\Controllers\SalesContracts\SalesContracts::class,[
+        [
+            'method' => 'POST',
+            'path' => "/convertToContract",
+            'action' => 'convertToContract'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/addPayments",
+            'action' => 'addPayments'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/SalesProcess(/\d+)",
+            'action' => 'SalesProcess'
+        ]
+    ]);
+});
+$router->mount('/salesTeam', function () use ($router) {
+    dynamicRoute($router, App\Controllers\salesTeam\salesTeam::class, [
+        [
+            'method' => 'GET',
+            'path' => "/permissions/(\d+)",
+            'action' => 'permissionIndex'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/getSalesTeamPermissionBradsByteam/(\d+)",
+            'action' => 'getSalesTeamPermissionBradsByteam'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/getSalePermissionBrands",
+            'action' => 'getSalePermissionBrands'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/getSalePermissionProducts",
+            'action' => 'getSalePermissionProducts'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/getSalePermissionProductsForTeam",
+            'action' => 'getSalePermissionProductsForTeam'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/addGroupIndex",
+            'action' => 'addGroupIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/addGroup",
+            'action' => 'addGroup'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/getGroupData/(\d+)",
+            'action' => 'getGroupData'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/addTeamIndex/(\d+)",
+            'action' => 'addTeamIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/addTeam",
+            'action' => 'addTeam'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/deleteSalesTeam",
+            'action' => 'deleteSalesTeam'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/saveSalePermissions",
+            'action' => 'saveSalePermissions'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/checkGroupTeam/(\d+)",
+            'action' => 'checkGroupTeam'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/deleteGroup/(\d+)",
+            'action' => 'deleteGroup'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/editGroupIndex/(\d+)",
+            'action' => 'editGroupIndex'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/teamSetting/(\d+)",
+            'action' => 'teamSetting'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/addSalesTeamSetting/(\d+)",
+            'action' => 'addSalesTeamSetting'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/discountPolicy",
+            'action' => 'discountPolicy'
+        ]
+    ]);
+});
+$router->mount('/WorkGroups', function () use ($router) {
+    dynamicRoute($router, WorkGroups::class, [
+        [
+            'method' => 'GET',
+            'path' => '/getWorkGroupsIndex',
+            'action' => 'getWorkGroupsIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/getWorkGroupsIndex',
+            'action' => 'getWorkGroupsIndex'
+        ]
+    ]);
+});
+$router->mount('/PaymentMethods', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PaymentMethods\PaymentMethods::class);
 });
