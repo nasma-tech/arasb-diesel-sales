@@ -26,6 +26,6 @@ class ParkingInventoryFilesModel extends Model
 
     public function parkingInventory()
     {
-        return $this->belongsToMany(ParkingInventoryModel::class, 'parking_inventory_id', 'id');
+        return $this->belongsTo(ParkingInventoryModel::class, 'parking_inventory_id', 'id');
     }
 }

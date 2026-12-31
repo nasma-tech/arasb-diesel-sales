@@ -32,24 +32,31 @@
                         </div>
                         <hr>
                         <div class="row">
-                            <div class="col-md-3">
+
+                            <div class="col-md-2">
                                 <small class="text-muted">کد پروژه</small>
                                 <h6 class="mt-1">{$projectData->project_code}</h6>
                             </div>
 
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <small class="text-muted">نام مخاطب</small>
                                 <h6 class="mt-1">{$contactData->first_name} {$contactData->last_name}</h6>
                             </div>
 
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <small class="text-muted">نام کارشناس</small>
                                 <h6 class="mt-1">{$userHelper->getUserFullName($getData->user_id)}</h6>
                             </div>
 
-                            <div class="col-md-3">
-                                <small class="text-muted">وضعیت فرایند</small>
+                            <div class="col-md-2">
+                                <small class="text-muted">مبلغ پرداخت شده</small>
+                                <h6 class="mt-1">
+                                {number_format($totalApprovedPayment)} ریال
+                                </h6>
+                            </div>
 
+                            <div class="col-md-2">
+                                <small class="text-muted">وضعیت فرایند</small>
                                 {if $getData->contract_status == 0}
                                     <h6 class="mt-1 text-success">
                                         <i class="bx bxs-circle" style="font-size: 9px;"></i>
@@ -69,39 +76,32 @@
                     <div class="card-body">
 
                         <form id="mainFormData" class="wizard-vertical">
+                            <input type="hidden" name="sale_contract_id" value="{$getData->id}">
                             <h3>
-                                <i class="bx bx-file"></i>
-                                اطلاعات اولیه
+                                <i class="bx bx-package"></i>
+                                تخصیص محصولات
                             </h3>
                             <fieldset>
-                                <h4>فرم یک</h4>
+                                {include 'SalesContracts/step-Allocation.tpl'}
                             </fieldset>
 
                             <h3>
-                                <i class="bx bx-user"></i>
-                                اطلاعات مشتری
+                                <i class="bx bx-wallet"></i>
+                                ثبت واریزی ها
                             </h3>
                             <fieldset>
-                                <h4>فرم دو</h4>
+                                {include 'SalesContracts/step-Payment.tpl'}
                             </fieldset>
 
                             <h3>
-                                <i class="bx bx-clipboard"></i>
-                                بررسی قرارداد
+                                <i class="bx bx-export"></i>
+                                فرم خروج
                             </h3>
                             <fieldset>
-                                <h4>فرم سه</h4>
+                                {include 'SalesContracts/step-Exit.tpl'}
                             </fieldset>
 
-                            <h3>
-                                <i class="bx bx-file-blank"></i>
-                                ثبت نهایی
-                            </h3>
-                            <fieldset>
-                                <h4>فرم چهار</h4>
-                            </fieldset>
                         </form>
-
                     </div>
                 </div>
 

@@ -1,6 +1,16 @@
 {include 'sections/header.tpl'}
 {include 'sections/top-bar.tpl'}
 {include 'sections/side-menu.tpl'}
+<script>
+    const userContactTypes = [
+        {foreach $userContactTypes as $item}
+        {
+            id: {$item->id},
+            title: "{$item->title|escape:'javascript'}"
+        },
+        {/foreach}
+    ];
+</script>
 <div class="app-content content">
     <div class="content-wrapper">
         {$flashMessageHelper->formCallBack()}
@@ -13,12 +23,12 @@
                 <div class="card-body">
                     <form action="/users/add" method="post" enctype="multipart/form-data">
                         {$csrf->csrfTokenInput()}
-
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="card">
                                     <div class="card-content">
                                         <div class="card-body">
+                                            <!-- Nav tabs -->
                                             <ul class="nav nav-tabs nav-fill" id="myTab" role="tablist">
                                                 <li class="nav-item current">
                                                     <a class="nav-link active" id="home-tab-fill" data-toggle="tab"
@@ -57,173 +67,211 @@
                                                 </li>
                                             </ul>
                                             <div class="tab-content pt-1">
-                                                <div class="tab-pane active" id="home-fill" role="tabpanel"
-                                                     aria-labelledby="home-tab-fill">
+                                                <div class="tab-pane active" id="home-fill" role="tabpanel" aria-labelledby="home-tab-fill">
+
                                                     <div class="divider">
                                                         <div class="divider-text">اطلاعات هویتی</div>
                                                     </div>
+
                                                     <div class="row">
-                                                        <div class="col-md-3 text-center border-1 personal_img">
-                                                            <img src="/Storage/DefaultImages/gifCamera.png"
-                                                                 class="img-fluid border mt-1"
-                                                                 id="avatarImage"
-                                                                 name="avatarImage"
-                                                                 alt="">
-                                                            <div class="my-2">
-                                                                <a class="btn btn-primary btn-sm w-100 text-white changeAvatar">
-                                                                    افزودن تصویر پرسنلی
-                                                                </a>
+
+                                                        <div class="col-md-3">
+                                                            <div class="personal_img text-center border rounded p-2">
+                                                                {if $getData->avatar == ''}
+                                                                    <img src="/Storage/DefaultImages/gifCamera.png"
+                                                                         class="img-fluid border rounded mt-1"
+                                                                         id="avatarImage"
+                                                                         name="avatarImage"
+                                                                         alt="">
+                                                                {else}
+                                                                    <img src="/Storage/Users/{$getData->id}/{$getData->avatar}"
+                                                                         class="img-fluid border rounded mt-1"
+                                                                         id="avatarImage"
+                                                                         name="avatarImage"
+                                                                         alt="">
+                                                                {/if}
+
+                                                                <div class="my-2">
+                                                                    <a class="btn btn-primary btn-sm w-100 text-white changeAvatar">
+                                                                        افزودن تصویر پرسنلی
+                                                                    </a>
+                                                                </div>
+
+                                                                <input type="file" hidden name="avatar" id="avatarInput">
                                                             </div>
-                                                            <input type="file" hidden name="avatar" id="avatarInput">
                                                         </div>
+
                                                         <div class="col-md-9">
                                                             <div class="row">
-                                                                <div class="col-md-3">
-                                                                    <label for="userIdentify_is_iranian">ملیت</label>
-                                                                    <select class="form-control select2"
-                                                                            name="userIdentify[is_iranian]"
-                                                                            id="userIdentify_is_iranian" required>
-                                                                        <option selected disabled>لطفا یک مورد را انتخاب
-                                                                            کنید
-                                                                        </option>
-                                                                        <option {(($getData->userIdentify_is_iranian == 1)?'selected':'')} value="1">ایرانی</option>
-                                                                        <option {(($getData->userIdentify_is_iranian == 0)?'selected':'')}  value="0">خارجی</option>
-                                                                    </select>
-                                                                </div>
-                                                                <div class="col-md-3">
-                                                                    <label for="userData_gender">جنسیت</label>
-                                                                    <select class="form-control select2"
-                                                                            name="userData[gender]" id="userData_gender"
-                                                                            required>
-                                                                        <option selected disabled>لطفا یک مورد را انتخاب
-                                                                            کنید
-                                                                        </option>
-                                                                        <option {(($getData->gender == 'Mr')?'selected':'')}  value="Mr">آقا</option>
-                                                                        <option  {(($getData->gender == 'Mrs')?'selected':'')}  value="Mrs">خانم</option>
-                                                                    </select>
-                                                                </div>
-                                                                <div class="col-md-3">
-                                                                    <label for="userData_first_name">نام</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userData[first_name]"
-                                                                           id="userData_first_name"
+
+                                                                <div class="col-md-6 mb-2">
+                                                                    <label for="first_name">نام</label>
+                                                                    <input class="form-control"
+                                                                           type="text"
+                                                                           name="users[first_name]"
+                                                                           id="first_name"
                                                                            value="{$getData->first_name}"
                                                                            required>
                                                                 </div>
-                                                                <div class="col-md-3">
-                                                                    <label for="userData_last_name">نام خانوادگی</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userData[last_name]"
-                                                                           id="userData_last_name"
+
+                                                                <div class="col-md-6 mb-2">
+                                                                    <label for="last_name">نام خانوادگی</label>
+                                                                    <input class="form-control"
+                                                                           type="text"
+                                                                           name="users[last_name]"
+                                                                           id="last_name"
                                                                            value="{$getData->last_name}"
                                                                            required>
                                                                 </div>
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_national_id">کد ملی</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userIdentify[national_id]"
-                                                                           id="userIdentify_national_id"
-                                                                           value="{$getData->userIdentities->national_id}"
-                                                                           required>
-                                                                </div>
 
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_issuing_place_id">محل
-                                                                        صدور</label>
-                                                                    <select class="form-control"
-                                                                            name="userIdentify[issuing_place_id]"
-                                                                            id="userIdentify_issuing_place_id" disabled
+                                                                <div class="col-md-6 mb-2">
+                                                                    <label for="is_iranian">ملیت</label>
+                                                                    <select class="form-control select2"
+                                                                            name="identify[is_iranian]"
+                                                                            id="is_iranian"
                                                                             required>
-                                                                        <option selected disabled>لطفا یک مورد را انتخاب
-                                                                            کنید
-                                                                        </option>
-
+                                                                        <option selected disabled>لطفا یک مورد را انتخاب کنید</option>
+                                                                        <option {(($getData->userIdentityData->is_iranian == 1)?'selected':'')} value="1">ایرانی</option>
+                                                                        <option {(($getData->userIdentityData->is_iranian == 0)?'selected':'')} value="0">خارجی</option>
                                                                     </select>
                                                                 </div>
 
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_passport_number">شماره
-                                                                        شناسنامه</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userIdentify[passport_number]"
-                                                                           id="userIdentify_passport_number" required>
-                                                                </div>
-
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_father_name">نام
-                                                                        پدر</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userIdentify[father_name]"
-                                                                           id="userIdentify_father_name" required>
-                                                                </div>
-
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_birth_date">تاریخ
-                                                                        تولد</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userIdentify[birth_date]"
-                                                                           id="userIdentify_birth_date" readonly
-                                                                           required>
-                                                                </div>
-
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_birth_place">محل
-                                                                        تولد</label>
-                                                                    <input class="form-control" type="text"
-                                                                           name="userIdentify[birth_place]"
-                                                                           id="userIdentify_birth_place" required>
-                                                                </div>
-
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_military_status_type_id">وضعیت
-                                                                        نظام وظیفه</label>
+                                                                <div class="col-md-6 mb-2">
+                                                                    <label for="gender">جنسیت</label>
                                                                     <select class="form-control select2"
-                                                                            name="userIdentify[military_status_type_id]"
-                                                                            id="userIdentify_military_status_type_id"
+                                                                            name="users[gender]"
+                                                                            id="gender"
                                                                             required>
-                                                                        <option selected disabled>لطفا یک مورد را انتخاب
-                                                                            کنید
-                                                                        </option>
-                                                                        {foreach $militaryStatusTypes as $militaryStatusType}
-                                                                            <option value="{$militaryStatusType->id}">{$militaryStatusType->title}</option>
-                                                                        {/foreach}
-
-                                                                    </select>
-                                                                </div>
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_blood_type_id">گروه
-                                                                        خونی</label>
-                                                                    <select class="form-control select2"
-                                                                            name="userIdentify[blood_type_id]"
-                                                                            id="userIdentify_blood_type_id"
-                                                                            required>
-                                                                        <option selected disabled>لطفا یک مورد را انتخاب
-                                                                            کنید
-                                                                        </option>
-                                                                        {foreach $bloodTypes as $bloodType}
-                                                                            <option value="{$bloodType->id}">{$bloodType->title}</option>
-                                                                        {/foreach}
-                                                                    </select>
-                                                                </div>
-                                                                <div class="col-md-3 mt-1">
-                                                                    <label for="userIdentify_marital_status_type_id">وضعیت
-                                                                        تاهل</label>
-                                                                    <select class="form-control select2"
-                                                                            name="userIdentify[marital_status_type_id]"
-                                                                            id="userIdentify_marital_status_type_id"
-                                                                            required>
-                                                                        <option selected disabled>لطفا یک مورد را انتخاب
-                                                                            کنید
-                                                                        </option>
-                                                                        {foreach $maritalStatusTypes as $maritalStatusType}
-                                                                            <option value="{$maritalStatusType->id}">{$maritalStatusType->title}</option>
-                                                                        {/foreach}
+                                                                        <option selected disabled>لطفا یک مورد را انتخاب کنید</option>
+                                                                        <option {(($getData->gender == 'Mr')?'selected':'')} value="Mr">آقا</option>
+                                                                        <option {(($getData->gender == 'Mrs')?'selected':'')}  value="Mrs">خانم</option>
                                                                     </select>
                                                                 </div>
 
                                                             </div>
                                                         </div>
+
                                                     </div>
+
+                                                    <div class="divider">
+                                                        <div class="divider-text">مشخصات شناسنامه‌ای</div>
+                                                    </div>
+
+                                                    <div class="row">
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="national_id">کد ملی</label>
+                                                            <input class="form-control"
+                                                                   type="text"
+                                                                   name="identify[national_id]"
+                                                                   id="national_id"
+                                                                   value="{$getData->userIdentityData->national_id}"
+                                                                   required>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="passport_number">شماره شناسنامه</label>
+                                                            <input class="form-control"
+                                                                   type="text"
+                                                                   name="identify[passport_number]"
+                                                                   id="passport_number"
+                                                                   value="{$getData->userIdentityData->passport_number}"
+                                                                   required>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="father_name">نام پدر</label>
+                                                            <input class="form-control"
+                                                                   type="text"
+                                                                   name="identify[father_name]"
+                                                                   id="father_name"
+                                                                   value="{$getData->userIdentityData->father_name}"
+                                                                   required>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="birth_date">تاریخ تولد</label>
+                                                            <input class="form-control"
+                                                                   type="text"
+                                                                   name="identify[birth_date]"
+                                                                   id="birth_date"
+                                                                   readonly
+                                                                   value="{jdate('Y/m/d',$getData->userIdentityData->birth_date)}"
+                                                                   required>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="birth_place">محل تولد</label>
+                                                            <input class="form-control"
+                                                                   type="text"
+                                                                   name="identify[birth_place]"
+                                                                   id="birth_place"
+                                                                   value="{$getData->userIdentityData->birth_place}"
+                                                                   required>
+                                                        </div>
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="issuing_place_id">محل صدور</label>
+                                                            <select class="form-control"
+                                                                    name="identify[issuing_place_id]"
+                                                                    id="issuing_place_id"
+                                                                    disabled
+                                                                    required>
+                                                                <option selected disabled>لطفا یک مورد را انتخاب کنید</option>
+                                                                {foreach $cities as $city}
+                                                                    <option {(($getData->userIdentityData->issuing_place_id == $city->id)?'selected':'')} value="{$city->id}">{$city->title}</option>
+                                                                {/foreach}
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="divider">
+                                                        <div class="divider-text">اطلاعات تکمیلی</div>
+                                                    </div>
+
+                                                    <div class="row">
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="military_status_type_id">وضعیت نظام وظیفه</label>
+                                                            <select class="form-control select2"
+                                                                    name="identify[military_status_type_id]"
+                                                                    id="military_status_type_id"
+                                                                    required>
+                                                                <option selected disabled>لطفا یک مورد را انتخاب کنید</option>
+                                                                {foreach $militaryStatusTypes as $militaryStatusType}
+                                                                    <option {(($getData->userIdentityData->military_status_type_id == $militaryStatusType->id)?'selected':'')} value="{$militaryStatusType->id}">{$militaryStatusType->title}</option>
+                                                                {/foreach}
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="blood_type_id">گروه خونی</label>
+                                                            <select class="form-control select2"
+                                                                    name="identify[blood_type_id]"
+                                                                    id="blood_type_id"
+                                                                    required>
+                                                                <option selected disabled>لطفا یک مورد را انتخاب کنید</option>
+                                                                {foreach $bloodTypes as $bloodType}
+                                                                    <option {(($getData->userIdentityData->blood_type_id == $bloodType->id)?'selected':'')} value="{$bloodType->id}">{$bloodType->title}</option>
+                                                                {/foreach}
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="col-md-4 mb-2">
+                                                            <label for="marital_status_type_id">وضعیت تأهل</label>
+                                                            <select class="form-control select2"
+                                                                    name="identify[marital_status_type_id]"
+                                                                    id="marital_status_type_id"
+                                                                    required>
+                                                                <option selected disabled>لطفا یک مورد را انتخاب کنید</option>
+                                                                {foreach $maritalStatusTypes as $maritalStatusType}
+                                                                    <option {(($getData->userIdentityData->marital_status_type_id == $maritalStatusType->id)?'selected':'')} value="{$maritalStatusType->id}">{$maritalStatusType->title}</option>
+                                                                {/foreach}
+                                                            </select>
+                                                        </div>
+
+                                                    </div>
+
                                                 </div>
                                                 <div class="tab-pane" id="contact-fill" role="tabpanel"
                                                      aria-labelledby="contact-tab-fill">
@@ -232,32 +280,45 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-md-12">
-                                                            <div class="table-responsive">
+                                                            <div class="table-responsive phoneNumbers">
                                                                 <table class="table table-hover table-striped text-center">
                                                                     <thead class="thead-dark">
                                                                     <tr>
-                                                                        <th class="border">#</th>
                                                                         <th class="border">نوع</th>
-                                                                        <th class="border">مقدار</th>
+                                                                        <th class="border">شماره</th>
+                                                                        <th class="border">عملیات</th>
                                                                     </tr>
                                                                     </thead>
                                                                     <tbody>
-                                                                    {foreach $userContactTypes as $userContactType}
+                                                                    {foreach $getData->userIdentityData->userContactData as $contact}
                                                                         <tr>
-                                                                            <td class="border">{counter}</td>
-                                                                            <td class="border">{$userContactType->title}</td>
                                                                             <td class="border">
-                                                                                <input class="form-control userContactTypeValue"
-                                                                                       type="text"
-                                                                                       required
-                                                                                       name="userContacts[{$userContactType->id}]"
-                                                                                       id="userContacts_{$userContactType->id}"
-                                                                                       data-validation-pattern='{$userContactType->validation_pattern}'
-                                                                                >
+                                                                                {$contact->contactTypeData->title}
+                                                                            </td>
+                                                                            <td class="border">
+                                                                                {$contact->value}
+                                                                            </td>
+                                                                            <td>
+                                                                                <button type="button" class="btn btn-sm btn-danger removePhoneBtn">
+                                                                                    <i class="bx bx-minus"></i>
+                                                                                </button>
                                                                             </td>
                                                                         </tr>
                                                                     {/foreach}
                                                                     </tbody>
+                                                                    <tfoot>
+
+                                                                    <tr>
+                                                                        <td class="border" colspan="4">
+                                                                            <button type="button"
+                                                                                    class="btn btn-sm p-0"
+                                                                                    id="newPhoneBtn">
+                                                                                افزودن ردیف جدید<i
+                                                                                        class="bx bx-down-arrow"></i>
+                                                                            </button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    </tfoot>
                                                                 </table>
                                                             </div>
                                                         </div>
@@ -267,7 +328,7 @@
                                                     </div>
                                                     <div class="row">
                                                         <div class="col-md-12">
-                                                            <div class="table-responsive">
+                                                            <div class="table-responsive userAddress">
                                                                 <table class="table table-striped table-hover text-center"
                                                                        id="addressTable">
                                                                     <thead class="thead-dark">
@@ -298,17 +359,68 @@
                                                     </div>
                                                 </div>
 
-                                                <div class="tab-pane" id="profile-fill" role="tabpanel"
-                                                     aria-labelledby="profile-tab-fill">
-                                                    <p>
-                                                        به زودی
-                                                    </p>
+                                                <div class="tab-pane" id="profile-fill" role="tabpanel" aria-labelledby="profile-tab-fill">
+
+                                                    <div class="coming-soon">
+                                                        <div class="coming-soon-icon">
+                                                            <i class="bx bx-time-five"></i>
+                                                        </div>
+
+                                                        <div class="coming-soon-title">
+                                                            <span>به‌ زودی</span>
+                                                            <div class="coming-soon-dots">
+                                                                <span></span>
+                                                                <span></span>
+                                                                <span></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    {*                                                    <div class="row">*}
+                                                    {*                                                        <div class="col-md-12">*}
+                                                    {*                                                            <div class="table-responsive personInfo">*}
+                                                    {*                                                                <table class="table table-hover table-striped text-center">*}
+                                                    {*                                                                    <thead class="thead-dark">*}
+                                                    {*                                                                    <tr>*}
+                                                    {*                                                                        <th class="border">#</th>*}
+                                                    {*                                                                        <th class="border">کد ملی</th>*}
+                                                    {*                                                                        <th class="border">نام و نام خانوادگی</th>*}
+                                                    {*                                                                        <th class="border">عملیات</th>*}
+                                                    {*                                                                    </tr>*}
+                                                    {*                                                                    </thead>*}
+                                                    {*                                                                    <tbody>*}
+                                                    {*                                                                    <tr>*}
+                                                    {*                                                                        <td class="border" colspan="4">*}
+                                                    {*                                                                            <button type="button"*}
+                                                    {*                                                                                    class="btn btn-sm p-0"*}
+                                                    {*                                                                                    id="newPerson">*}
+                                                    {*                                                                                افزودن ردیف جدید<i*}
+                                                    {*                                                                                        class="bx bx-down-arrow"></i>*}
+                                                    {*                                                                            </button>*}
+                                                    {*                                                                        </td>*}
+                                                    {*                                                                    </tr>*}
+                                                    {*                                                                    </tbody>*}
+                                                    {*                                                                </table>*}
+                                                    {*                                                            </div>*}
+                                                    {*                                                        </div>*}
+                                                    {*                                                    </div>*}
                                                 </div>
-                                                <div class="tab-pane" id="messages-fill" role="tabpanel"
-                                                     aria-labelledby="messages-tab-fill">
-                                                    <p>
-                                                        به زودی
-                                                    </p>
+                                                <div class="tab-pane" id="messages-fill" role="tabpanel" aria-labelledby="messages-tab-fill">
+
+                                                    <div class="coming-soon">
+                                                        <div class="coming-soon-icon">
+                                                            <i class="bx bx-time-five"></i>
+                                                        </div>
+
+                                                        <div class="coming-soon-title">
+                                                            <span>به ‌زودی</span>
+                                                            <div class="coming-soon-dots">
+                                                                <span></span>
+                                                                <span></span>
+                                                                <span></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div class="tab-pane" id="settings-fill" role="tabpanel"
                                                      aria-labelledby="settings-tab-fill">
@@ -316,9 +428,9 @@
                                                          role="tabpanel">
                                                         <div class="row">
                                                             <div class="col-md-4 mt-1">
-                                                                <label for="permission_id">دسترسی</label>
-                                                                <select class="form-control select2" id="permission_id"
-                                                                        name="permission_id"
+                                                                <label for="role">دسترسی</label>
+                                                                <select class="form-control select2" id="role"
+                                                                        name="users[role]"
                                                                         required="required">
                                                                     <option selected disabled>یک مورد را انتخاب کنید
                                                                     </option>
@@ -330,12 +442,13 @@
                                                             <div class="col-md-4 mt-1">
                                                                 <label for="username">نام کاربری</label>
                                                                 <input class="form-control"
-                                                                       id="username" name="username" required="required">
+                                                                       id="username" name="users[username]"
+                                                                       required="required">
                                                             </div>
                                                             <div class="col-md-4 mt-1">
                                                                 <label for="password">رمزعبور</label>
                                                                 <input class="form-control" id="password"
-                                                                       name="password"
+                                                                       name="users[password]"
                                                                        required="required"
                                                                 >
                                                             </div>

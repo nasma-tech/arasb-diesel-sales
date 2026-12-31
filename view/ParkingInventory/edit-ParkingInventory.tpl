@@ -36,11 +36,16 @@
                                                             name="has_plate"
                                                             class="select2"
                                                             required>
-                                                        <option value="0" {(($getData->has_plate == 0)?'selected':'')}>پلاک دارد</option>
-                                                        <option value="1" {(($getData->has_plate == 1)?'selected':'')}>فاقد پلاک</option>
+                                                        <option value="0" {(($getData->has_plate == 0)?'selected':'')}>
+                                                            پلاک دارد
+                                                        </option>
+                                                        <option value="1" {(($getData->has_plate == 1)?'selected':'')}>
+                                                            فاقد پلاک
+                                                        </option>
                                                     </select>
                                                 </div>
-                                                <div class="form-group text-center mt-4 plate" style="{(($getData->has_plate == 1)?'display:none':'')}">
+                                                <div class="form-group text-center mt-4 plate"
+                                                     style="{(($getData->has_plate == 1)?'display:none':'')}">
                                                     <label class="font-weight-bold mb-3">
                                                         شماره پلاک خودرو
                                                     </label>
@@ -107,7 +112,9 @@
                                             <div class="card-body">
                                                 <div class="card-header">
                                                     <div class="divider divider-left">
-                                                        <div class="divider-text" style="font-size: 11px">اطلاعات فنی خودرو</div>
+                                                        <div class="divider-text" style="font-size: 11px">اطلاعات فنی
+                                                            خودرو
+                                                        </div>
                                                     </div>
                                                 </div>
                                                 <div class="row">
@@ -118,7 +125,7 @@
                                                                name="production_year"
                                                                class="form-control"
                                                                required
-                                                        value="{$getData->production_year}">
+                                                               value="{$getData->production_year}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="car_mileage">کارکرد (کیلومتر)</label>
@@ -127,7 +134,7 @@
                                                                name="car_mileage"
                                                                class="form-control"
                                                                required
-                                                        value="{$getData->car_mileage}">
+                                                               value="{$getData->car_mileage}">
                                                     </div>
                                                     <div class="col-md-4">
                                                         <label for="condition_id">وضعیت بدنه</label>
@@ -140,7 +147,8 @@
                                                                 کنید
                                                             </option>
                                                             {foreach $conditions as $condition}
-                                                                <option {(($getData->condition_id == $condition->id)?'selected':'')} value="{$condition->id}">{$condition->condition_title}</option>
+                                                                <option {(($getData->condition_id == $condition->id)?'selected':'')}
+                                                                        value="{$condition->id}">{$condition->condition_title}</option>
                                                             {/foreach}
                                                         </select>
                                                     </div>
@@ -165,7 +173,17 @@
                                                     <div class="divider-text">اطلاعات خودرو</div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="col-md-12 ">
+                                                    <div class="col-md-12 mb-2">
+                                                        <label for="price_amount">قیمت خودرو</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="price_amount"
+                                                                   name="price_amount" value="{$getData->price_amount}">
+                                                            <div class="input-group-append">
+                                                                <span class="input-group-text">ریال</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
                                                         <label for="parking_id">پارکینگ</label>
                                                         <select id="parking_id"
                                                                 name="parking_id"
@@ -175,13 +193,14 @@
                                                                 لطفا یک مورد را انتخاب کنید
                                                             </option>
                                                             {foreach $parkings as $parking}
-                                                                <option {(($getData->parking_id == $parking->id)?'selected':'')} value="{$parking->id}">
+                                                                <option {(($getData->parking_id == $parking->id)?'selected':'')}
+                                                                        value="{$parking->id}">
                                                                     {$parking->parking_title}
                                                                 </option>
                                                             {/foreach}
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-12 mt-2">
+                                                    <div class="col-md-6">
                                                         <label for="owner_type">مالکیت خودرو</label>
                                                         <select id="owner_type"
                                                                 name="owner_type"
@@ -191,7 +210,8 @@
                                                                 لطفا یک مورد را انتخاب کنید
                                                             </option>
                                                             {foreach $owner_type_option as $key => $option}
-                                                                <option {(($getData->owner_type == $key)?'selected':'')} value="{$key}">
+                                                                <option {(($getData->owner_type == $key)?'selected':'')}
+                                                                        value="{$key}">
                                                                     {$option}
                                                                 </option>
                                                             {/foreach}
@@ -207,7 +227,8 @@
                                                                 لطفا یک مورد را انتخاب کنید
                                                             </option>
                                                             {foreach $carGroups as $carGroup}
-                                                                <option {(($getData->car_group_id == $carGroup->id)?'selected':'')} value="{$carGroup->id}">
+                                                                <option {(($getData->car_group_id == $carGroup->id)?'selected':'')}
+                                                                        value="{$carGroup->id}">
                                                                     {$carGroup->title}
                                                                 </option>
                                                             {/foreach}
@@ -223,7 +244,8 @@
                                                                 لطفا یک مورد را انتخاب کنید
                                                             </option>
                                                             {foreach $carBrands as $carBrand}
-                                                                <option {(($getData->car_brand_id == $carBrand->id)?'selected':'')} value="{$carBrand->id}">
+                                                                <option {(($getData->car_brand_id == $carBrand->id)?'selected':'')}
+                                                                        value="{$carBrand->id}">
                                                                     {$carBrand->title}
                                                                 </option>
                                                             {/foreach}
@@ -239,7 +261,8 @@
                                                                 لطفا یک مورد را انتخاب کنید
                                                             </option>
                                                             {foreach $carModels as $carModel}
-                                                                <option {(($getData->car_model_id == $carModel->id)?'selected':'')} value="{$carModel->id}">
+                                                                <option {(($getData->car_model_id == $carModel->id)?'selected':'')}
+                                                                        value="{$carModel->id}">
                                                                     {$carModel->title}
                                                                 </option>
                                                             {/foreach}
@@ -255,7 +278,8 @@
                                                                 لطفا یک مورد را انتخاب کنید
                                                             </option>
                                                             {foreach $carTips as $carTip}
-                                                                <option {(($getData->car_tip_id == $carTip->id)?'selected':'')} value="{$carTip->id}">
+                                                                <option {(($getData->car_tip_id == $carTip->id)?'selected':'')}
+                                                                        value="{$carTip->id}">
                                                                     {$carTip->title}
                                                                 </option>
                                                             {/foreach}
@@ -277,7 +301,8 @@
                                                     {foreach $getData->parkingInventoryFile as $file}
                                                         <div class="row mb-2 pictureItem align-items-end">
 
-                                                            <input type="hidden" name="pictureFileIds[]" value="{$file->id}">
+                                                            <input type="hidden" name="pictureFileIds[]"
+                                                                   value="{$file->id}">
 
                                                             <div class="col-md-5">
                                                                 <label>عنوان عکس</label>

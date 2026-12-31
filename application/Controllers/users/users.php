@@ -3,12 +3,17 @@
 namespace App\Controllers\users;
 
 use App\Controllers\scheme\ControllerScheme;
+use App\Controllers\UserContactTypes\UserContactTypes;
 use App\Models\BloodTypeModel\BloodTypeModel;
+use App\Models\CityModel\CityModel;
 use App\Models\MaritalStatusTypeModel\MaritalStatusTypeModel;
 use App\Models\MilitaryStatusTypeModel\MilitaryStatusTypeModel;
 use App\Models\RoleModel\RoleModel;
 use App\Models\UserContactTypeModel\UserContactTypeModel;
+use App\Models\UserIdentityModel\UserIdentityModel;
 use App\Models\UserModel\UserModel;
+use App\Models\UserContactModel\UserContactModel;
+use App\Models\UserAddressModel\UserAddressModel;
 use Packages\Helpers\FileHelper;
 
 
@@ -52,7 +57,7 @@ class users extends ControllerScheme
         view->setPageTitle(self::pluralName);
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
-        view->ui(['js/users/add-users'], [], [
+        view->ui(['js/users/add-users'], ['css/users/users'], [
             'userRole' => RoleModel::all(),
             "militaryStatusTypes" => MilitaryStatusTypeModel::all(),
             "bloodTypes" => BloodTypeModel::all(),
@@ -62,6 +67,88 @@ class users extends ControllerScheme
             ])->get()
         ])->display('users/add-users.tpl');
     }
+    public function add()
+    {
+        csrf->csrfValidate();
+        $data = $this->requestArray();
+
+        if (!$data['identify']['national_id']) {
+            $this->failedCallBack('addIndex', 'کد ملی راپر کنید');
+        }
+
+        $check = UserIdentityModel::query()->where(['national_id' => $data['identify']['national_id']])->first();
+
+        if ($check) {
+            $this->failedCallBack('addIndex', 'کاربر قبلا ثبت شده است');
+        }
+
+        $makeUserData = [
+            'first_name' => trim($data['users']['first_name']),
+            'last_name' => trim($data['users']['last_name']),
+            'gender' => $data['users']['gender'],
+            'full_name' => trim($data['users']['first_name']) . " " . trim($data['users']['last_name']),
+            'username' => $data['users']['username'],
+            'password_hash' => sha1(md5($data['users']['password'])),
+            'role_id' => $data['users']['role'],
+            'user_id' => userObject()->userId
+        ];
+
+        $addUser = UserModel::query()->create($makeUserData);
+
+        if (!$addUser) {
+            $this->failedCallBack('addIndex', 'خطا در ثبت کاربر');
+        }
+
+        $fileHelper = new FileHelper();
+
+        $addUser->update(['avatar' => $fileHelper->fileUpload('Users', 'avatar', $addUser->id)]);
+
+        $addIdentifyData = [
+            'user_account_id' => $addUser->id,
+            'is_iranian' => $data['identify']['is_iranian'],
+            'national_id' => $data['identify']['national_id'],
+            'passport_number' => $data['identify']['passport_number'],
+            'father_name' => trim($data['identify']['father_name']),
+            'birth_date' => dateTimeHelper->convertDateToTimestamp($data['identify']['birth_date']),
+            'birth_place' => $data['identify']['birth_place'],
+            'military_status_type_id' => $data['identify']['military_status_type_id'],
+            'blood_type_id' => $data['identify']['blood_type_id'],
+            'marital_status_type_id' => $data['identify']['marital_status_type_id'],
+            'user_id' => userObject()->userId
+        ];
+
+        $addIdentify = UserIdentityModel::query()->create($addIdentifyData);
+        if (!$addIdentify){
+            $this->failedCallBack('addIndex', 'خطا در ثبت اطلاعات شخصی');
+        }
+        foreach ($data['user_contact'] ?? [] as $contact) {
+            UserContactModel::query()->create([
+                'user_identity_id' => $addIdentify->id,
+                'contact_type_id' => $contact['type'],
+                'value' => $contact['value'],
+                'user_id' => userObject()->userId,
+            ]);
+        }
+        foreach ($data['userAddress'] ?? [] as $address) {
+            UserAddressModel::query()->create([
+                'user_identity_id' => $addIdentify->id,
+                'is_default' => $address['is_default'] ?? 0,
+                'city_id' => $address['city_id'],
+                'main_street' => $address['main_street'],
+                'side_street' => $address['side_street'],
+                'alley_name' => $address['alley_name'],
+                'plaque' => $address['plaque'],
+                'unit' => $address['unit'],
+                'complete_address' => $address['complete_address'],
+                'postal_code' => $address['postal_code'],
+                'area_code' => $address['area_code'],
+                'landline_number' => $address['landline_number'],
+                'user_id' => userObject()->userId,
+            ]);
+        }
+
+        $this->successCallBack('addIndex','کاربر با موفقیت ثبت شد');
+    }
 
     public function editIndex($id)
     {
@@ -69,13 +156,20 @@ class users extends ControllerScheme
         view->setSingleName(self::singleName);
         view->setPluralName(self::pluralName);
         view->setModel(UserModel::query()
-            ->with(['userIdentities'])
+            ->with([
+                'userIdentityData',
+                'userIdentityData.userContactData',
+                'userIdentityData.userAddressData',
+                'userIdentityData.userContactData.contactTypeData'
+            ])
             ->find($id));
         view->ui([
-            'js/users/edit-users'
-        ], [], [
+            'js/users/add-users',
+            'js/users/edit-users',
+        ], ['css/users/users'], [
             'userRole' => RoleModel::all(),
             "militaryStatusTypes" => MilitaryStatusTypeModel::all(),
+            "cities" => CityModel::all(),
             "bloodTypes" => BloodTypeModel::all(),
             "maritalStatusTypes" => MaritalStatusTypeModel::all(),
             "userContactTypes" => UserContactTypeModel::query()->where([
@@ -83,40 +177,6 @@ class users extends ControllerScheme
             ])->get()
         ])->display('users/edit-users.tpl');
 
-    }
-
-    public function add()
-    {
-        csrf->csrfValidate();
-        $data = $this->requestArray();
-
-        if ($data['national_code']) {
-            $check = UserModel::query()->where(['national_code' => $data['national_code']])->first();
-            if ($check) {
-                $this->failedCallBack('addIndex', 'کاربر قبلا ثبت شده است');
-            } else {
-                $makeData = [
-                    'username' => $data['user_name'],
-                    'password' => sha1(md5($data['user_password'])),
-                    'first_name' => trim($data['first_name']),
-                    'last_name' => trim($data['last_name']),
-                    'full_name' => trim($data['first_name']) . " " . trim($data['last_name']),
-                    'national_code' => $data['national_code'],
-                    'mobile' => $data['user_mobile'],
-                    'email' => $data['user_email'],
-                    'permission_id' => $data['permission_id'],
-                    'user_id' => userObject()->userId
-                ];
-                $add = UserModel::query()->create($makeData);
-                if ($add->save()) {
-                    $fileHelper = new FileHelper();
-                    $add->update(['image_address' => $fileHelper->fileUpload('Users', 'user_img', $add->id)]);
-                    $this->successCallBack();
-                }
-            }
-        } else {
-            $this->failedCallBack('addIndex', 'کد ملی راپر کنید');
-        }
     }
 
     public function edit($id)
@@ -139,16 +199,15 @@ class users extends ControllerScheme
     {
         $get = UserModel::query()
             ->with([
-                'staffPermissionData'
+                'roleData'
             ])
             ->get();
-
         return array_map(function ($item) {
             return [
                 'id' => $item['id'],
                 'fullname' => $item['full_name'],
                 'avatar' => userHelper->getUserImage($item['id']),
-                'position' => (($item['staff_permission_data']) ? $item['staff_permission_data']['per_name'] : ' - '),
+                'position' => (($item['role_data']) ? $item['role_data']['title'] : ' - '),
             ];
         }, $get->toArray());
     }
@@ -158,7 +217,7 @@ class users extends ControllerScheme
         $output = ['<option value="" selected disabled>لطفا یک مورد را انتخاب کنید</option>'];
         foreach (UserModel::all() as $user) {
             if ($user->id != self::userObject()->userId) {
-                $output[] = '<option value="'. $user->id .'">'.$user->full_name.'</option>';
+                $output[] = '<option value="' . $user->id . '">' . $user->full_name . '</option>';
             }
         }
         echo implode($output);

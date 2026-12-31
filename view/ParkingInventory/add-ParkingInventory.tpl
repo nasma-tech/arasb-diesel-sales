@@ -175,7 +175,16 @@
                                                     <div class="divider-text">اطلاعات خودرو</div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="col-md-12 ">
+                                                    <div class="col-md-12 mb-2">
+                                                        <label for="price_amount">قیمت خودرو</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control" id="price_amount" name="price_amount">
+                                                            <div class="input-group-append">
+                                                                <span class="input-group-text">ریال</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-6">
                                                         <label for="parking_id">پارکینگ</label>
                                                         <select id="parking_id"
                                                                 name="parking_id"
@@ -191,7 +200,7 @@
                                                             {/foreach}
                                                         </select>
                                                     </div>
-                                                    <div class="col-md-12 mt-2">
+                                                    <div class="col-md-6">
                                                         <label for="owner_type">مالکیت خودرو</label>
                                                         <select id="owner_type"
                                                                 name="owner_type"

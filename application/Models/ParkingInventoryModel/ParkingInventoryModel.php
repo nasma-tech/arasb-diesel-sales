@@ -23,6 +23,7 @@ class ParkingInventoryModel extends Model
         'car_brand_id',
         'car_model_id',
         'car_tip_id',
+        'price_amount',
         'has_plate',
         'owner_type',
         'parking_id',

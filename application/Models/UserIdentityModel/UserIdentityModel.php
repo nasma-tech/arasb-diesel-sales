@@ -2,6 +2,7 @@
 
 namespace App\Models\UserIdentityModel;
 
+use App\Models\UserAddressModel\UserAddressModel;
 use App\Models\UserContactModel\UserContactModel;
 use App\Models\UserModel\UserModel;
 use Illuminate\Database\Eloquent\Model;
@@ -34,11 +35,16 @@ class UserIdentityModel extends Model
 
     public function userData()
     {
-        return $this->hasOne(UserModel::class, 'id', 'user_account_id');
+        return $this->belongsTo(UserModel::class, 'user_account_id', 'id');
     }
 
     public function userContactData()
     {
         return $this->hasMany(UserContactModel::class, 'user_identity_id', 'id');
+    }
+
+    public function userAddressData()
+    {
+        return $this->hasMany(UserAddressModel::class, 'user_identity_id', 'id');
     }
 }

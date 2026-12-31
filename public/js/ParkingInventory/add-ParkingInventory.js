@@ -11,6 +11,7 @@ $(function () {
     $('#plate_first_number').numberInput(2)
     $('#plate_second_number').numberInput(3)
     $('#plate_city').numberInput(2)
+    $('#price_amount').numberInputAndDecimal()
 
 
 

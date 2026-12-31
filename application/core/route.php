@@ -12,6 +12,7 @@ use App\Controllers\roles\roles;
 use App\Controllers\states\states;
 use App\Controllers\Units\Units;
 use App\Controllers\users\users;
+use App\Controllers\WorkGroups\WorkGroups;
 use Packages\View\handleHttpErrorView;
 
 
@@ -353,9 +354,125 @@ $router->mount('/SalesContracts', function () use ($router) {
             'action' => 'convertToContract'
         ],
         [
+            'method' => 'POST',
+            'path' => "/addPayments",
+            'action' => 'addPayments'
+        ],
+        [
             'method' => 'GET',
             'path' => "/SalesProcess(/\d+)",
             'action' => 'SalesProcess'
         ]
     ]);
+});
+$router->mount('/salesTeam', function () use ($router) {
+    dynamicRoute($router, App\Controllers\salesTeam\salesTeam::class, [
+        [
+            'method' => 'GET',
+            'path' => "/permissions/(\d+)",
+            'action' => 'permissionIndex'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/getSalesTeamPermissionBradsByteam/(\d+)",
+            'action' => 'getSalesTeamPermissionBradsByteam'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/getSalePermissionBrands",
+            'action' => 'getSalePermissionBrands'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/getSalePermissionProducts",
+            'action' => 'getSalePermissionProducts'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/getSalePermissionProductsForTeam",
+            'action' => 'getSalePermissionProductsForTeam'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/addGroupIndex",
+            'action' => 'addGroupIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/addGroup",
+            'action' => 'addGroup'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/getGroupData/(\d+)",
+            'action' => 'getGroupData'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/addTeamIndex/(\d+)",
+            'action' => 'addTeamIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/addTeam",
+            'action' => 'addTeam'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/deleteSalesTeam",
+            'action' => 'deleteSalesTeam'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/saveSalePermissions",
+            'action' => 'saveSalePermissions'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/checkGroupTeam/(\d+)",
+            'action' => 'checkGroupTeam'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/deleteGroup/(\d+)",
+            'action' => 'deleteGroup'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/editGroupIndex/(\d+)",
+            'action' => 'editGroupIndex'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/teamSetting/(\d+)",
+            'action' => 'teamSetting'
+        ],
+        [
+            'method' => 'GET',
+            'path' => "/addSalesTeamSetting/(\d+)",
+            'action' => 'addSalesTeamSetting'
+        ],
+        [
+            'method' => 'POST',
+            'path' => "/discountPolicy",
+            'action' => 'discountPolicy'
+        ]
+    ]);
+});
+$router->mount('/WorkGroups', function () use ($router) {
+    dynamicRoute($router, WorkGroups::class, [
+        [
+            'method' => 'GET',
+            'path' => '/getWorkGroupsIndex',
+            'action' => 'getWorkGroupsIndex'
+        ],
+        [
+            'method' => 'POST',
+            'path' => '/getWorkGroupsIndex',
+            'action' => 'getWorkGroupsIndex'
+        ]
+    ]);
+});
+$router->mount('/PaymentMethods', function () use ($router) {
+    dynamicRoute($router, App\Controllers\PaymentMethods\PaymentMethods::class);
 });
